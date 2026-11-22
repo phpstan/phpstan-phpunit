@@ -6,6 +6,8 @@ use function PHPStan\Testing\assertType;
 use function PHPUnit\Framework\assertArrayHasKey;
 use function PHPUnit\Framework\assertContains;
 use function PHPUnit\Framework\assertContainsEquals;
+use function PHPUnit\Framework\assertNotContains;
+use function PHPUnit\Framework\assertNotContainsEquals;
 use function PHPUnit\Framework\assertContainsOnlyInstancesOf;
 use function PHPUnit\Framework\assertCount;
 use function PHPUnit\Framework\assertNotCount;
@@ -83,6 +85,30 @@ class Foo
 		assertType('non-empty-array', $a);
 
 		assertContainsEquals('foo', $b);
+		assertType('Traversable', $b);
+	}
+
+	/**
+	 * @param 'bar'|'foo' $c
+	 */
+	public function notContains(array $a, \Traversable $b, string $c): void
+	{
+		assertNotContains('foo', $a);
+		assertType("array<mixed~'foo'>", $a);
+
+		assertNotContains('foo', $b);
+		assertType('Traversable', $b);
+
+		assertNotContains($c, ['foo']);
+		assertType("'bar'", $c);
+	}
+
+	public function notContainsEquals(array $a, \Traversable $b): void
+	{
+		assertNotContainsEquals('foo', $a);
+		assertType('array', $a);
+
+		assertNotContainsEquals('foo', $b);
 		assertType('Traversable', $b);
 	}
 

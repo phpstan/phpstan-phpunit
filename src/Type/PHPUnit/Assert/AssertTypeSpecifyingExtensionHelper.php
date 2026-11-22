@@ -118,13 +118,18 @@ class AssertTypeSpecifyingExtensionHelper
 	{
 		$trimmedName = self::trimName($name);
 		$resolvers = self::getExpressionResolvers();
+		$isNegated = strpos($name, 'Not') !== false;
+		if ($isNegated && array_key_exists('Not' . $trimmedName, $resolvers)) {
+			return $resolvers['Not' . $trimmedName]($scope, ...$args);
+		}
+
 		$resolver = $resolvers[$trimmedName];
 		$expression = $resolver($scope, ...$args);
 		if ($expression === null) {
 			return null;
 		}
 
-		if (strpos($name, 'Not') !== false) {
+		if ($isNegated) {
 			$expression = new BooleanNot($expression);
 		}
 
@@ -300,6 +305,14 @@ class AssertTypeSpecifyingExtensionHelper
 						new Expr\BooleanNot(new Expr\Empty_($haystack->value)),
 						new FuncCall(new Name('in_array'), [$needle, $haystack, new Arg(new ConstFetch(new Name('false')))]),
 					),
+				),
+				'NotContains' => static fn (Scope $scope, Arg $needle, Arg $haystack): Expr => new Expr\BinaryOp\BooleanOr(
+					new Expr\Instanceof_($haystack->value, new Name('Traversable')),
+					new Expr\BooleanNot(new FuncCall(new Name('in_array'), [$needle, $haystack, new Arg(new ConstFetch(new Name('true')))])),
+				),
+				'NotContainsEquals' => static fn (Scope $scope, Arg $needle, Arg $haystack): Expr => new Expr\BinaryOp\BooleanOr(
+					new Expr\Instanceof_($haystack->value, new Name('Traversable')),
+					new Expr\BooleanNot(new FuncCall(new Name('in_array'), [$needle, $haystack, new Arg(new ConstFetch(new Name('false')))])),
 				),
 				'ContainsOnlyInstancesOf' => static fn (Scope $scope, Arg $className, Arg $haystack): Expr => new Expr\BinaryOp\BooleanOr(
 					new Expr\Instanceof_($haystack->value, new Name('Traversable')),

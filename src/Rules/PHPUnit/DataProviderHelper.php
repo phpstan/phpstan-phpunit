@@ -7,6 +7,8 @@ use PhpParser\Modifiers;
 use PhpParser\Node;
 use PhpParser\Node\Attribute;
 use PhpParser\Node\Expr\ClassConstFetch;
+use PhpParser\Node\Expr\Closure;
+use PhpParser\Node\Expr\ConstFetch;
 use PhpParser\Node\Name;
 use PhpParser\Node\Scalar\String_;
 use PhpParser\Node\Stmt\ClassLike;
@@ -73,6 +75,35 @@ class DataProviderHelper
 		}
 
 		yield from $this->yieldDataProviderAttributes($testMethod, $classReflection);
+	}
+
+	/**
+	 * Returns closures defined via the #[DataProviderClosure] attribute (PHPUnit 13.4+)
+	 * together with the value of its `validateArgumentCount` argument.
+	 *
+	 * @return iterable<array{Closure, bool}>
+	 */
+	public function getDataProviderClosures(ReflectionMethod $testMethod): iterable
+	{
+		if (!$this->PHPUnitVersion->supportsDataProviderClosureAttribute()->yes()) {
+			return;
+		}
+
+		foreach ($testMethod->getAttributesByName('PHPUnit\Framework\Attributes\DataProviderClosure') as $attr) {
+			$args = $attr->getArgumentsExpressions();
+
+			$closure = $args[0] ?? $args['closure'] ?? null;
+			if (!$closure instanceof Closure) {
+				continue;
+			}
+
+			$validateArgumentCount = $args[1] ?? $args['validateArgumentCount'] ?? null;
+
+			yield [
+				$closure,
+				!$validateArgumentCount instanceof ConstFetch || $validateArgumentCount->name->toLowerString() !== 'false',
+			];
+		}
 	}
 
 	/**

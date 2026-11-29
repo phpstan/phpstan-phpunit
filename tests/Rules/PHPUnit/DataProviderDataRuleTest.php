@@ -19,10 +19,12 @@ class DataProviderDataRuleTest extends RuleTestCase
 {
 	private ?int $phpunitVersion;
 
+	private ?int $phpunitMinorVersion = 0;
+
 	protected function getRule(): Rule
 	{
 		$reflectionProvider = $this->createReflectionProvider();
-		$phpunitVersion = new PHPUnitVersion($this->phpunitVersion, 0);
+		$phpunitVersion = new PHPUnitVersion($this->phpunitVersion, $this->phpunitMinorVersion);
 
 		/** @var list<Rule<Node>> $rules */
 		$rules = [
@@ -296,6 +298,89 @@ class DataProviderDataRuleTest extends RuleTestCase
 				90,
 			],
 		]);
+	}
+
+	public function testDataProviderClosure(): void
+	{
+		$this->phpunitVersion = 13;
+		$this->phpunitMinorVersion = 4;
+
+		$this->analyse([__DIR__ . '/data/data-provider-closure.php'], [
+			[
+				'Parameter #2 $b of method DataProviderClosureTest\DataTest::testAdd() expects int, string given.',
+				13,
+			],
+			[
+				'Parameter #3 $expected of method DataProviderClosureTest\DataTest::testAdd() expects int, false given.',
+				15,
+			],
+			[
+				'Parameter #3 $expected of method DataProviderClosureTest\DataTest::testNamedDataSets() expects int, string given.',
+				25,
+			],
+			[
+				'Parameter #1 $a of method DataProviderClosureTest\DataTest::testGenerator() expects int, string given.',
+				34,
+			],
+			[
+				'Parameter #2 $b of method DataProviderClosureTest\DataTest::testGenerator() expects int, true given.',
+				37,
+			],
+			[
+				'Parameter #2 $b of method DataProviderClosureTest\DataTest::testVariables() expects int, string given.',
+				50,
+			],
+			[
+				'Parameter #2 $b of method DataProviderClosureTest\DataTest::testNamedArgument() expects int, string given.',
+				57,
+			],
+			[
+				'Method DataProviderClosureTest\DataTest::testWithArgumentCountValidation() invoked with 3 parameters, 2 required.',
+				71,
+			],
+			[
+				'Parameter #1 $a of method DataProviderClosureTest\DataTest::testWithoutArgumentCountValidationTypeError() expects int, string given.',
+				78,
+			],
+			[
+				'Parameter #2 $b of method DataProviderClosureTest\DataTest::testWithoutArgumentCountValidationTypeError() expects int, string given.',
+				78,
+			],
+			[
+				'Parameter #2 $b of method DataProviderClosureTest\DataTest::testRepeated() expects int, string given.',
+				99,
+			],
+			[
+				'Parameter #2 $b of method DataProviderClosureTest\DataTest::testSingleLine() expects int, string given.',
+				105,
+			],
+			[
+				'Parameter #3 ...$rest of method DataProviderClosureTest\DataTest::testVariadicWithoutArgumentCountValidation() expects int, string given.',
+				111,
+			],
+		]);
+	}
+
+	/**
+	 * @return iterable<array{int|null, int|null}>
+	 */
+	static public function provideUnsupportedDataProviderClosurePHPUnitVersions(): iterable
+	{
+		yield [null, null];
+		yield [12, 5];
+		yield [13, 3];
+	}
+
+	/**
+	 * @dataProvider provideUnsupportedDataProviderClosurePHPUnitVersions
+	 */
+	#[DataProvider('provideUnsupportedDataProviderClosurePHPUnitVersions')]
+	public function testDataProviderClosureUnsupportedPHPUnitVersion(?int $major, ?int $minor): void
+	{
+		$this->phpunitVersion = $major;
+		$this->phpunitMinorVersion = $minor;
+
+		$this->analyse([__DIR__ . '/data/data-provider-closure.php'], []);
 	}
 
 	static public function provideNamedArgumentPHPUnitVersions(): iterable

@@ -163,6 +163,12 @@ class DataProviderDataRule implements MultipleNodeTypesRule
 			return null;
 		}
 
+		// test methods declared in traits are not considered by TestMethodsHelper.
+		// line numbers of a trait would also be compared with closures of the using class file.
+		if ($scope->isInTrait()) {
+			return null;
+		}
+
 		// skip closures nested within the data provider closure
 		$parentScope = $scope->getParentScope();
 		if ($parentScope === null || $parentScope->isInAnonymousFunction()) {
@@ -172,10 +178,6 @@ class DataProviderDataRule implements MultipleNodeTypesRule
 		$nodeStartLine = $node->getStartLine();
 		$testMethods = $this->testMethodsHelper->getTestMethods($classReflection, $scope);
 		foreach ($testMethods as $testMethod) {
-			if ($testMethod->getFileName() !== $scope->getFile()) {
-				continue;
-			}
-
 			foreach ($this->dataProviderHelper->getDataProviderClosures($testMethod) as [$closure, $validateArgumentCount]) {
 				if (
 					$nodeStartLine < $closure->getStartLine()

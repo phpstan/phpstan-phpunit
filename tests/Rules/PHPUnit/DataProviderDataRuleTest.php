@@ -361,6 +361,19 @@ class DataProviderDataRuleTest extends RuleTestCase
 		]);
 	}
 
+	public function testDataProviderClosureInTrait(): void
+	{
+		$this->phpunitVersion = 13;
+		$this->phpunitMinorVersion = 4;
+
+		// closures of test methods declared in traits are not checked,
+		// and must not be mixed up with closures on the same lines in the class using the trait
+		$this->analyse([
+			__DIR__ . '/data/data-provider-closure-trait-user.php',
+			__DIR__ . '/data/data-provider-closure-trait.php',
+		], []);
+	}
+
 	/**
 	 * @return iterable<array{int|null, int|null}>
 	 */

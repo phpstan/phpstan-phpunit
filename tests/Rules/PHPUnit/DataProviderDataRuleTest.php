@@ -366,6 +366,14 @@ class DataProviderDataRuleTest extends RuleTestCase
 				'Method DataProviderClosureTest\DataTest::testSameLine() invoked with 3 parameters, 2 required.',
 				135,
 			],
+			[
+				'Method DataProviderClosureTest\DataTest::testUnknownBoolArgumentCountValidation() invoked with 3 parameters, 2 required.',
+				142,
+			],
+			[
+				'Method DataProviderClosureTest\DataTest::testFalsyArgumentCountValidation() invoked with 3 parameters, 2 required.',
+				150,
+			],
 		]);
 	}
 

@@ -137,6 +137,22 @@ final class DataTest extends TestCase
 	{
 	}
 
+	// a value not known to be false at analysis time keeps the argument count validation enabled
+	#[DataProviderClosure(static function (): array {
+		return [[1, 2, 3]];
+	}, validateArgumentCount: ZEND_DEBUG_BUILD)]
+	public function testUnknownBoolArgumentCountValidation(int $a, int $b): void
+	{
+	}
+
+	// only false disables the argument count validation, other falsy values do not
+	#[DataProviderClosure(static function (): array {
+		return [[1, 2, 3]];
+	}, validateArgumentCount: null)]
+	public function testFalsyArgumentCountValidation(int $a, int $b): void
+	{
+	}
+
 	#[DataProviderClosure(static function (): array {
 		return [['foo']];
 	})]

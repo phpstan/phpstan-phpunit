@@ -175,18 +175,21 @@ class DataProviderDataRule implements MultipleNodeTypesRule
 			return null;
 		}
 
-		$nodeStartLine = $node->getStartLine();
+		$nodeStartPos = $node->getStartFilePos();
 		$testMethods = $this->testMethodsHelper->getTestMethods($classReflection, $scope);
 		foreach ($testMethods as $testMethod) {
 			foreach ($this->dataProviderHelper->getDataProviderClosures($testMethod) as [$closure, $validateArgumentCount]) {
 				if (
-					$nodeStartLine < $closure->getStartLine()
-					|| $nodeStartLine > $closure->getEndLine()
+					$nodeStartPos < $closure->getStartFilePos()
+					|| $nodeStartPos > $closure->getEndFilePos()
 				) {
 					continue;
 				}
 
-				return [$testMethod, $validateArgumentCount];
+				return [
+					$testMethod,
+					$validateArgumentCount === null || !$scope->getType($validateArgumentCount)->isFalse()->yes(),
+				];
 			}
 		}
 

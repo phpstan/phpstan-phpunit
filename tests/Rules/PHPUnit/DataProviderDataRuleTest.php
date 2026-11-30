@@ -358,6 +358,14 @@ class DataProviderDataRuleTest extends RuleTestCase
 				'Parameter #3 ...$rest of method DataProviderClosureTest\DataTest::testVariadicWithoutArgumentCountValidation() expects int, string given.',
 				111,
 			],
+			[
+				'Method DataProviderClosureTest\DataTest::testConstantWithArgumentCountValidation() invoked with 3 parameters, 2 required.',
+				129,
+			],
+			[
+				'Method DataProviderClosureTest\DataTest::testSameLine() invoked with 3 parameters, 2 required.',
+				135,
+			],
 		]);
 	}
 

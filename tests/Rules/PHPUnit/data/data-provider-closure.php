@@ -114,6 +114,29 @@ final class DataTest extends TestCase
 	{
 	}
 
+	const NO_VALIDATION = false;
+
+	const WITH_VALIDATION = true;
+
+	#[DataProviderClosure(static function (): array {
+		return [[1, 2, 3]];
+	}, self::NO_VALIDATION)]
+	public function testConstantWithoutArgumentCountValidation(int $a, int $b): void
+	{
+	}
+
+	#[DataProviderClosure(static function (): array {
+		return [[1, 2, 3]];
+	}, validateArgumentCount: self::WITH_VALIDATION)]
+	public function testConstantWithArgumentCountValidation(int $a, int $b): void
+	{
+	}
+
+	#[DataProviderClosure(static function (): array { return [[1, 2, 3]]; }), DataProviderClosure(static function (): array { return [[1, 2, 3]]; }, false)]
+	public function testSameLine(int $a, int $b): void
+	{
+	}
+
 	#[DataProviderClosure(static function (): array {
 		return [['foo']];
 	})]

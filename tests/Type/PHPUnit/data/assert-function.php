@@ -13,6 +13,7 @@ use function PHPUnit\Framework\assertCount;
 use function PHPUnit\Framework\assertNotCount;
 use function PHPUnit\Framework\assertEmpty;
 use function PHPUnit\Framework\assertInstanceOf;
+use function PHPUnit\Framework\assertIsNotString;
 use function PHPUnit\Framework\assertGreaterThan;
 use function PHPUnit\Framework\assertGreaterThanOrEqual;
 use function PHPUnit\Framework\assertLessThan;
@@ -138,6 +139,12 @@ class Foo
 		// still might be empty
 		assertNotCount(1, $b);
 		assertType('array', $b);
+	}
+
+	public function isNotString(?string $a): void
+	{
+		assertIsNotString($a);
+		assertType('null', $a);
 	}
 
 	/** @param string[] $arr */

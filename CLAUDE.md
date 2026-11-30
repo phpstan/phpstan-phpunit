@@ -72,7 +72,7 @@ stubs/                       # PHPUnit stub files for type definitions
 ## Configuration Files
 
 - **`extension.neon`** — Main extension configuration registered via phpstan/extension-installer. Defines parameters, services (type extensions, helpers), and stub files.
-- **`rules.neon`** — Strict PHPUnit-specific rules. Loaded separately; users opt in by including this file.
+- **`rules.neon`** — Strict PHPUnit-specific rules. Loaded separately; users opt in by including this file. Every rule is registered as a service and tagged through `conditionalTags` with its own `phpunit.<ruleName>` parameter (defined in `extension.neon`, defaulting to `%phpunit.allRules%`). A new rule needs a service, a conditional tag, a parameter, a schema entry and a README table row; `RuleTogglesTest` fails if the toggle is missing.
 - **`phpstan.neon`** — Self-analysis configuration (level 8, with strict rules and deprecation rules).
 - **`phpstan-baseline.neon`** — Baseline for known PHPStan errors in the project itself.
 - **`phpunit.xml`** — PHPUnit configuration for running the test suite.

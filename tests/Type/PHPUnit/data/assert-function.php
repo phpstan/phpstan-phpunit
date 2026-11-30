@@ -91,8 +91,10 @@ class Foo
 
 	/**
 	 * @param 'bar'|'foo' $c
+	 * @param 'bar'|'foo' $d
+	 * @param array<string>|\ArrayObject<int, string> $e
 	 */
-	public function notContains(array $a, \Traversable $b, string $c): void
+	public function notContains(array $a, \Traversable $b, string $c, string $d, $e, iterable $f): void
 	{
 		assertNotContains('foo', $a);
 		assertType("array<mixed~'foo'>", $a);
@@ -102,15 +104,27 @@ class Foo
 
 		assertNotContains($c, ['foo']);
 		assertType("'bar'", $c);
+
+		assertNotContains($d, $b);
+		assertType("'bar'|'foo'", $d);
+
+		assertNotContains('foo', $e);
+		assertType('array<string>|ArrayObject<int, string>', $e);
+
+		assertNotContains('foo', $f);
+		assertType("array<mixed~'foo'>|Traversable", $f);
 	}
 
-	public function notContainsEquals(array $a, \Traversable $b): void
+	public function notContainsEquals(array $a, \Traversable $b, iterable $c): void
 	{
 		assertNotContainsEquals('foo', $a);
 		assertType('array', $a);
 
 		assertNotContainsEquals('foo', $b);
 		assertType('Traversable', $b);
+
+		assertNotContainsEquals('foo', $c);
+		assertType('iterable', $c);
 	}
 
 	public function containsOnlyInstancesOf(array $a, \Traversable $b): void

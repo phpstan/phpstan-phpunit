@@ -3,6 +3,7 @@
 *.neon linguist-language=YAML
 
 /.* export-ignore
+/e2e export-ignore
 /tests export-ignore
 /tmp export-ignore
 /Makefile export-ignore

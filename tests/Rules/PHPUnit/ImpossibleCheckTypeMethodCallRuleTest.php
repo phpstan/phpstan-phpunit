@@ -42,6 +42,11 @@ class ImpossibleCheckTypeMethodCallRuleTest extends RuleTestCase
 		]);
 	}
 
+	public function testBug262(): void
+	{
+		$this->analyse([__DIR__ . '/data/bug-262.php'], []);
+	}
+
 	/**
 	 * @return string[]
 	 */

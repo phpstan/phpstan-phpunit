@@ -6,11 +6,14 @@ use function PHPStan\Testing\assertType;
 use function PHPUnit\Framework\assertArrayHasKey;
 use function PHPUnit\Framework\assertContains;
 use function PHPUnit\Framework\assertContainsEquals;
+use function PHPUnit\Framework\assertNotContains;
+use function PHPUnit\Framework\assertNotContainsEquals;
 use function PHPUnit\Framework\assertContainsOnlyInstancesOf;
 use function PHPUnit\Framework\assertCount;
 use function PHPUnit\Framework\assertNotCount;
 use function PHPUnit\Framework\assertEmpty;
 use function PHPUnit\Framework\assertInstanceOf;
+use function PHPUnit\Framework\assertIsNotString;
 use function PHPUnit\Framework\assertGreaterThan;
 use function PHPUnit\Framework\assertGreaterThanOrEqual;
 use function PHPUnit\Framework\assertLessThan;
@@ -86,6 +89,44 @@ class Foo
 		assertType('Traversable', $b);
 	}
 
+	/**
+	 * @param 'bar'|'foo' $c
+	 * @param 'bar'|'foo' $d
+	 * @param array<string>|\ArrayObject<int, string> $e
+	 */
+	public function notContains(array $a, \Traversable $b, string $c, string $d, $e, iterable $f): void
+	{
+		assertNotContains('foo', $a);
+		assertType("array<mixed~'foo'>", $a);
+
+		assertNotContains('foo', $b);
+		assertType('Traversable', $b);
+
+		assertNotContains($c, ['foo']);
+		assertType("'bar'", $c);
+
+		assertNotContains($d, $b);
+		assertType("'bar'|'foo'", $d);
+
+		assertNotContains('foo', $e);
+		assertType('array<string>|ArrayObject<int, string>', $e);
+
+		assertNotContains('foo', $f);
+		assertType("array<mixed~'foo'>|Traversable", $f);
+	}
+
+	public function notContainsEquals(array $a, \Traversable $b, iterable $c): void
+	{
+		assertNotContainsEquals('foo', $a);
+		assertType('array', $a);
+
+		assertNotContainsEquals('foo', $b);
+		assertType('Traversable', $b);
+
+		assertNotContainsEquals('foo', $c);
+		assertType('iterable', $c);
+	}
+
 	public function containsOnlyInstancesOf(array $a, \Traversable $b): void
 	{
 		assertContainsOnlyInstancesOf(\stdClass::class, $a);
@@ -112,6 +153,12 @@ class Foo
 		// still might be empty
 		assertNotCount(1, $b);
 		assertType('array', $b);
+	}
+
+	public function isNotString(?string $a): void
+	{
+		assertIsNotString($a);
+		assertType('null', $a);
 	}
 
 	/** @param string[] $arr */

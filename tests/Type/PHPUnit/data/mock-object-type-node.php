@@ -51,3 +51,44 @@ class Test
 	}
 
 }
+
+namespace PHPUnit\MockObjectTypeNode;
+
+use MockObjectTypeNode\Foo;
+use PHPUnit\Framework\MockObject\MockObject;
+use PHPUnit\Framework\MockObject\Stub;
+use function PHPStan\Testing\assertType;
+
+class Test
+{
+
+	/**
+	 * @param MockObject|Foo $a
+	 * @param MockObject|Stub $b
+	 */
+	public function unionsInPhpUnitStayUnions($a, $b): void
+	{
+		assertType('MockObjectTypeNode\\Foo|PHPUnit\\Framework\\MockObject\\MockObject', $a);
+		assertType('PHPUnit\\Framework\\MockObject\\Stub', $b);
+	}
+
+}
+
+namespace PHPUnitExtras\MockObjectTypeNode;
+
+use MockObjectTypeNode\Foo;
+use PHPUnit\Framework\MockObject\MockObject;
+use function PHPStan\Testing\assertType;
+
+class Test
+{
+
+	/**
+	 * @param MockObject|Foo $a
+	 */
+	public function unionsOutsidePhpUnitAreConverted($a): void
+	{
+		assertType('MockObjectTypeNode\\Foo&PHPUnit\\Framework\\MockObject\\MockObject', $a);
+	}
+
+}

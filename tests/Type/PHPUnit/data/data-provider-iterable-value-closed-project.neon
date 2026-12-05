@@ -1,0 +1,8 @@
+parameters:
+	projectType: closed
+	featureToggles:
+		bleedingEdge: true
+		fixMissingReturnTypes: true
+
+includes:
+	- ../../../../extension.neon

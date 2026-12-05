@@ -8,7 +8,6 @@ use PHPStan\Rules\Rule;
 use PHPStan\Testing\CompositeRule;
 use PHPStan\Testing\RuleTestCase;
 use function array_merge;
-use function class_exists;
 
 /**
  * @extends RuleTestCase<CompositeRule>
@@ -16,18 +15,13 @@ use function class_exists;
 class DataProviderReturnTypeIgnoreExtensionTest extends RuleTestCase {
 	protected function getRule(): Rule
 	{
-		/** @phpstan-ignore phpstanApi.classConstant */
-		$rules = [self::getContainer()->getByType(MissingMethodReturnTypehintRule::class)];
-
-		// newer PHPStan versions report missing return types of methods with a body in a separate rule
-		// @phpstan-ignore phpstanApi.classConstant
-		if (class_exists(MissingImplementedMethodReturnTypehintRule::class)) {
-			/** @phpstan-ignore phpstanApi.classConstant */
-			$rules[] = self::getContainer()->getByType(MissingImplementedMethodReturnTypehintRule::class);
-		}
-
 		// @phpstan-ignore argument.type
-		return new CompositeRule($rules);
+		return new CompositeRule([
+			/** @phpstan-ignore phpstanApi.classConstant */
+			self::getContainer()->getByType(MissingMethodReturnTypehintRule::class),
+			/** @phpstan-ignore phpstanApi.classConstant */
+			self::getContainer()->getByType(MissingImplementedMethodReturnTypehintRule::class),
+		]);
 	}
 
 	public function testRule(): void

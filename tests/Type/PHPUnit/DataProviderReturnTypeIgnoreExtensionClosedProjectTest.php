@@ -9,7 +9,6 @@ use PHPStan\Rules\Rule;
 use PHPStan\Testing\CompositeRule;
 use PHPStan\Testing\RuleTestCase;
 use function array_merge;
-use function class_exists;
 
 /**
  * In a closed project, the missing return types of methods that can be overridden
@@ -19,16 +18,6 @@ use function class_exists;
  */
 class DataProviderReturnTypeIgnoreExtensionClosedProjectTest extends RuleTestCase
 {
-
-	protected function setUp(): void
-	{
-		// @phpstan-ignore phpstanApi.classConstant
-		if (!class_exists(MissingReturnTypeFixRule::class)) {
-			self::markTestSkipped('Requires PHPStan with the projectType parameter.');
-		}
-
-		parent::setUp();
-	}
 
 	protected function getRule(): Rule
 	{

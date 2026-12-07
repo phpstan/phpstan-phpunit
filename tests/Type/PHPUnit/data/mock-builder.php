@@ -11,6 +11,11 @@ class Foo
 
 }
 
+final class FinalFoo
+{
+
+}
+
 /**
  * @extends MockBuilder<Foo>
  */
@@ -20,6 +25,14 @@ class FooMockBuilder extends MockBuilder
 	public function getMockCount(): int
 	{
 		return 1;
+	}
+
+	/**
+	 * @return never
+	 */
+	public function fail()
+	{
+		throw new \LogicException();
 	}
 
 }
@@ -35,6 +48,17 @@ class FooTest extends TestCase
 
 		assertType('MockBuilderTypes\\FooMockBuilder', $fooMockBuilder->disableOriginalConstructor());
 		assertType('int', $fooMockBuilder->getMockCount());
+	}
+
+	public function testNeverReturningMethod(FooMockBuilder $fooMockBuilder): void
+	{
+		assertType('never', $fooMockBuilder->fail());
+	}
+
+	public function testFinalClass(): void
+	{
+		// MockObject&FinalFoo cannot exist, so getMock() is never, not the builder
+		assertType('*NEVER*', $this->getMockBuilder(FinalFoo::class)->getMock());
 	}
 
 }

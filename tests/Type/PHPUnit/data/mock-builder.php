@@ -27,6 +27,16 @@ class FooMockBuilder extends MockBuilder
 		return 1;
 	}
 
+	public function getMockOrNull(): ?self
+	{
+		return $this;
+	}
+
+	public function getMockObject(): object
+	{
+		return $this;
+	}
+
 	/**
 	 * @return never
 	 */
@@ -48,6 +58,8 @@ class FooTest extends TestCase
 
 		assertType('MockBuilderTypes\\FooMockBuilder', $fooMockBuilder->disableOriginalConstructor());
 		assertType('int', $fooMockBuilder->getMockCount());
+		assertType('MockBuilderTypes\\FooMockBuilder|null', $fooMockBuilder->getMockOrNull());
+		assertType('object', $fooMockBuilder->getMockObject());
 	}
 
 	public function testNeverReturningMethod(FooMockBuilder $fooMockBuilder): void

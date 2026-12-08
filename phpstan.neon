@@ -20,6 +20,6 @@ parameters:
 		- tests/*/data/*
 	ignoreErrors:
 		-
-			message: '#^Attribute class PHPUnit\\Framework\\Attributes\\DataProvider does not exist\.$#'
+			message: '#^Attribute class PHPUnit\\Framework\\Attributes\\(DataProvider|RequiresPhp) does not exist\.$#'
 			identifier: attribute.notFound
 			reportUnmatched: false

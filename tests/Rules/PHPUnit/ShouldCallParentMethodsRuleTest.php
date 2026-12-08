@@ -4,6 +4,7 @@ namespace PHPStan\Rules\PHPUnit;
 
 use PHPStan\Rules\Rule;
 use PHPStan\Testing\RuleTestCase;
+use PHPUnit\Framework\Attributes\RequiresPhp;
 use const PHP_VERSION_ID;
 
 /**
@@ -66,6 +67,21 @@ class ShouldCallParentMethodsRuleTest extends RuleTestCase
 		}
 
 		$this->analyse([__DIR__ . '/data/missing-parent-method-calls-first-class-callable.php'], [
+			[
+				'Missing call to parent::setUp() method.',
+				20,
+			],
+			[
+				'Missing call to parent::tearDown() method.',
+				25,
+			],
+		]);
+	}
+
+	#[RequiresPhp('>= 8.6.0')]
+	public function testPartialFunctionApplication(): void
+	{
+		$this->analyse([__DIR__ . '/data/missing-parent-method-calls-partial-function-application.php'], [
 			[
 				'Missing call to parent::setUp() method.',
 				20,

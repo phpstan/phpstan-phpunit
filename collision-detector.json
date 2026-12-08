@@ -1,3 +1,4 @@
 {
-  "scanPaths": ["src", "tests"]
+  "scanPaths": ["src", "tests"],
+  "excludePaths": ["tests/Rules/PHPUnit/data/missing-parent-method-calls-partial-function-application.php"]
 }

@@ -5,25 +5,30 @@ namespace PHPUnit\Framework\MockObject;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @template TMockedClass
+ * @template MockedType of object
  */
 class MockBuilder
 {
 
 	/**
 	 * @phpstan-param TestCase $testCase
-	 * @phpstan-param class-string<TMockedClass> $type
+	 * @phpstan-param class-string<MockedType> $type
 	 */
 	public function __construct(TestCase $testCase, $type) {}
 
 	/**
-	 * @phpstan-return MockObject&TMockedClass
+	 * @phpstan-return MockObject&MockedType
 	 */
 	public function getMock() {}
 
 	/**
-	 * @phpstan-return MockObject&TMockedClass
+	 * @phpstan-return MockObject&MockedType
 	 */
 	public function getMockForAbstractClass() {}
+
+	/**
+	 * @phpstan-return MockObject
+	 */
+	public function getMockForTrait() {}
 
 }

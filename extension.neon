@@ -27,12 +27,7 @@ parameters:
 			- markTestIncomplete
 			- markTestSkipped
 	stubFiles:
-		- stubs/Assert.stub
-		- stubs/AssertionFailedError.stub
-		- stubs/ExpectationFailedException.stub
-		- stubs/MockBuilder.stub
 		- stubs/MockObject.stub
-		- stubs/TestCase.stub
 	exceptions:
 		uncheckedExceptionRegexes:
 			- '#^PHPUnit\\#'
@@ -64,6 +59,10 @@ parametersSchema:
 services:
 	-
 		class: PHPStan\PhpDoc\PHPUnit\MockObjectTypeNodeResolverExtension
+	-
+		class: PHPStan\PhpDoc\PHPUnit\PHPUnitStubFilesExtension
+		tags:
+			- phpstan.stubFilesExtension
 	-
 		class: PHPStan\Type\PHPUnit\Assert\AssertFunctionTypeSpecifyingExtension
 		tags:

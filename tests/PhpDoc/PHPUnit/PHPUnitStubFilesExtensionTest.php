@@ -16,14 +16,13 @@ class PHPUnitStubFilesExtensionTest extends TestCase
 	 */
 	public static function dataFiles(): iterable
 	{
-		$assertIsList = ['Assert.stub'];
-
-		yield 'unknown version' => [null, null, ['TestCase.stub', 'MockBuilder.stub', ...$assertIsList]];
+		yield 'unknown version' => [null, null, ['TestCase.stub', 'MockBuilder.stub', 'Assert.stub']];
 		yield '9.6' => [9, 6, ['TestCase.stub', 'MockBuilder.stub']];
-		yield '10.0' => [10, 0, ['TestCase-10.0.stub', 'MockBuilder-10.0.stub', ...$assertIsList]];
-		yield '11.4' => [11, 4, ['TestCase-10.0.stub', 'MockBuilder-10.0.stub', ...$assertIsList]];
-		yield '11.5' => [11, 5, ['TestCase-10.0.stub', 'MockBuilder-10.0.stub']];
-		yield '13.1' => [13, 1, ['TestCase-10.0.stub', 'MockBuilder-10.0.stub']];
+		yield '10.0' => [10, 0, ['TestCase.stub', 'MockBuilder.stub', 'Assert.stub']];
+		yield '11.4' => [11, 4, ['TestCase.stub', 'MockBuilder.stub', 'Assert.stub']];
+		yield '11.5' => [11, 5, ['TestCase.stub', 'MockBuilder.stub']];
+		yield '12.0' => [12, 0, ['MockBuilder.stub']];
+		yield '13.1' => [13, 1, ['MockBuilder.stub']];
 		yield '13.2' => [13, 2, []];
 	}
 

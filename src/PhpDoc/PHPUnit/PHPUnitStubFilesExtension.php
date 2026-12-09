@@ -24,16 +24,15 @@ class PHPUnitStubFilesExtension implements StubFilesExtension
 		$stubsDirectory = __DIR__ . '/../../../stubs';
 		$files = [];
 
-		if (!$this->phpUnitVersion->minVersion(10, 0)->yes()) {
-			// the test double factories of TestCase and MockBuilder have generic PHPDocs since PHPUnit 8.2,
-			// but the version of PHPUnit 9 and older is not detected
+		// the test double factories of TestCase have generic PHPDocs since PHPUnit 8.2, but PHPUnit 9 and older is not detected,
+		// and getMockFromWsdl() has no template from PHPUnit 10.4 until its removal in PHPUnit 12.0
+		if (!$this->phpUnitVersion->minVersion(12, 0)->yes()) {
 			$files[] = $stubsDirectory . '/TestCase.stub';
+		}
+
+		// the MockBuilder constructor binds the mocked type since PHPUnit 13.2
+		if (!$this->phpUnitVersion->minVersion(13, 2)->yes()) {
 			$files[] = $stubsDirectory . '/MockBuilder.stub';
-		} elseif (!$this->phpUnitVersion->minVersion(13, 2)->yes()) {
-			// the MockBuilder constructor binds the mocked type since PHPUnit 13.2
-			// TestCase-10.0.stub also declares TestCase for MockBuilder-10.0.stub, getMockFromWsdl() no longer exists since PHPUnit 12.0
-			$files[] = $stubsDirectory . '/TestCase-10.0.stub';
-			$files[] = $stubsDirectory . '/MockBuilder-10.0.stub';
 		}
 
 		// assertIsList() exists since PHPUnit 10.0 and asserts the list type itself since PHPUnit 11.4.4

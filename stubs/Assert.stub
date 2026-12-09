@@ -5,9 +5,8 @@ namespace PHPUnit\Framework;
 abstract class Assert
 {
     /**
+     * @phpstan-phpdoc-additive
      * @phpstan-assert list<mixed> $array
-     *
-     * @throws ExpectationFailedException
      */
     final public static function assertIsList(mixed $array, string $message = ''): void {}
 }

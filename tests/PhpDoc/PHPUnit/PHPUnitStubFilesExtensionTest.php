@@ -16,7 +16,7 @@ class PHPUnitStubFilesExtensionTest extends TestCase
 	 */
 	public static function dataFiles(): iterable
 	{
-		$assertIsList = ['Assert.stub', 'AssertionFailedError.stub', 'ExpectationFailedException.stub'];
+		$assertIsList = ['Assert.stub'];
 
 		yield 'unknown version' => [null, null, ['TestCase.stub', 'MockBuilder.stub', ...$assertIsList]];
 		yield '9.6' => [9, 6, ['TestCase.stub', 'MockBuilder.stub']];

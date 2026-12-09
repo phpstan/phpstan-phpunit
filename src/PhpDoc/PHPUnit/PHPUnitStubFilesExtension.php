@@ -39,8 +39,6 @@ class PHPUnitStubFilesExtension implements StubFilesExtension
 		// assertIsList() exists since PHPUnit 10.0 and asserts the list type itself since PHPUnit 11.4.4
 		if (!$this->phpUnitVersion->minVersion(10, 0)->no() && !$this->phpUnitVersion->minVersion(11, 5)->yes()) {
 			$files[] = $stubsDirectory . '/Assert.stub';
-			$files[] = $stubsDirectory . '/AssertionFailedError.stub';
-			$files[] = $stubsDirectory . '/ExpectationFailedException.stub';
 		}
 
 		return $files;

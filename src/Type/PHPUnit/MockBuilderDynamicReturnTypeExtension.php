@@ -35,9 +35,16 @@ class MockBuilderDynamicReturnTypeExtension implements DynamicMethodReturnTypeEx
 		return true;
 	}
 
-	public function getTypeFromMethodCall(MethodReflection $methodReflection, MethodCall $methodCall, Scope $scope): Type
+	public function getTypeFromMethodCall(MethodReflection $methodReflection, MethodCall $methodCall, Scope $scope): ?Type
 	{
-		return $scope->getType($methodCall->var);
+		$calledOnType = $scope->getType($methodCall->var);
+		foreach ($methodReflection->getVariants() as $variant) {
+			if (!$variant->getReturnType()->isSuperTypeOf($calledOnType)->yes()) {
+				return null;
+			}
+		}
+
+		return $calledOnType;
 	}
 
 }

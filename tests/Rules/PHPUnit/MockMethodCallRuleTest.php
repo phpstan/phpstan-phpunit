@@ -34,6 +34,10 @@ class MockMethodCallRuleTest extends RuleTestCase
 				'Trying to mock an undefined method doBadThing() on class MockMethodCall\Bar.',
 				36,
 			],
+			[
+				'Trying to mock an undefined method doBadThing() on class MockMethodCall\Bar.',
+				128,
+			],
 		];
 
 		if (method_exists(TestCase::class, 'createMockForIntersectionOfInterfaces')) { // @phpstan-ignore function.alreadyNarrowedType

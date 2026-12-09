@@ -95,3 +95,37 @@ interface FooInterface {
 interface BarInterface {
 	public function barMethod(): string;
 }
+
+class BarMockBuilderFactory
+{
+
+	/**
+	 * @return \PHPUnit\Framework\MockObject\MockBuilder<Bar>
+	 */
+	public function disableOriginalConstructor(): \PHPUnit\Framework\MockObject\MockBuilder
+	{
+		throw new \LogicException();
+	}
+
+	/**
+	 * @return \PHPUnit\Framework\MockObject\MockObject&\stdClass
+	 */
+	public function getMock(): \PHPUnit\Framework\MockObject\MockObject
+	{
+		throw new \LogicException();
+	}
+
+}
+
+class MockBuilderUnionTest extends \PHPUnit\Framework\TestCase
+{
+
+	/**
+	 * @param \PHPUnit\Framework\MockObject\MockBuilder<Bar>|BarMockBuilderFactory $builderOrFactory
+	 */
+	public function testBadMethod($builderOrFactory)
+	{
+		$builderOrFactory->disableOriginalConstructor()->getMock()->method('doBadThing');
+	}
+
+}

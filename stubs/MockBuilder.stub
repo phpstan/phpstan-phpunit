@@ -2,32 +2,34 @@
 
 namespace PHPUnit\Framework\MockObject;
 
-use PHPUnit\Framework\TestCase;
-
 /**
+ * @phpstan-phpdoc-additive
  * @template MockedType of object
  */
 class MockBuilder
 {
 
 	/**
-	 * @phpstan-param TestCase $testCase
-	 * @phpstan-param class-string<MockedType> $type
+	 * @phpstan-phpdoc-additive
+	 * @param class-string<MockedType> $type
 	 */
-	public function __construct(TestCase $testCase, $type) {}
+	public function __construct($testCase, $type) {}
 
 	/**
-	 * @phpstan-return MockObject&MockedType
+	 * @phpstan-phpdoc-additive
+	 * @return MockObject&MockedType
 	 */
 	public function getMock() {}
 
 	/**
-	 * @phpstan-return MockObject&MockedType
+	 * @phpstan-phpdoc-additive
+	 * @return MockObject&MockedType
 	 */
 	public function getMockForAbstractClass() {}
 
 	/**
-	 * @phpstan-return MockObject
+	 * @phpstan-phpdoc-additive
+	 * @return MockObject
 	 */
 	public function getMockForTrait() {}
 

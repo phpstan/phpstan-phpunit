@@ -9,65 +9,59 @@ class TestCase
 {
 
 	/**
-	 * @template T of object
-	 * @phpstan-param class-string<T> $originalClassName
-	 * @phpstan-return MockObject&T
+	 * @phpstan-phpdoc-additive
+	 * @template RealInstanceType of object
+	 * @param class-string<RealInstanceType> $originalClassName
+	 * @return MockObject&RealInstanceType
 	 */
 	public function createMock($originalClassName) {}
 
 	/**
-	 * @template T of object
-	 * @phpstan-param class-string<T> $className
-	 * @phpstan-return MockBuilder<T>
+	 * @phpstan-phpdoc-additive
+	 * @template RealInstanceType of object
+	 * @param class-string<RealInstanceType> $className
+	 * @return MockBuilder<RealInstanceType>
 	 */
-	public function getMockBuilder(string $className) {}
+	public function getMockBuilder($className) {}
 
 	/**
-	 * @template T of object
-	 * @phpstan-param class-string<T> $originalClassName
-	 * @phpstan-return MockObject&T
+	 * @phpstan-phpdoc-additive
+	 * @template RealInstanceType of object
+	 * @param class-string<RealInstanceType> $originalClassName
+	 * @return MockObject&RealInstanceType
 	 */
 	public function createConfiguredMock($originalClassName) {}
 
 	/**
-	 * @template T of object
-	 * @phpstan-param class-string<T> $originalClassName
-	 * @phpstan-param string[] $methods
-	 * @phpstan-return MockObject&T
+	 * @phpstan-phpdoc-additive
+	 * @template RealInstanceType of object
+	 * @param class-string<RealInstanceType> $originalClassName
+	 * @return MockObject&RealInstanceType
 	 */
-	public function createPartialMock($originalClassName, array $methods) {}
+	public function createPartialMock($originalClassName) {}
 
 	/**
-	 * @template T of object
-	 * @phpstan-param class-string<T> $originalClassName
-	 * @phpstan-return MockObject&T
+	 * @phpstan-phpdoc-additive
+	 * @template RealInstanceType of object
+	 * @param class-string<RealInstanceType> $originalClassName
+	 * @return MockObject&RealInstanceType
 	 */
 	public function createTestProxy($originalClassName) {}
 
 	/**
-	 * @template T of object
-	 * @phpstan-param class-string<T> $originalClassName
-	 * @phpstan-param mixed[] $arguments
-	 * @phpstan-param string $mockClassName
-	 * @phpstan-param bool $callOriginalConstructor
-	 * @phpstan-param bool $callOriginalClone
-	 * @phpstan-param bool $callAutoload
-	 * @phpstan-param string[] $mockedMethods
-	 * @phpstan-param bool $cloneArguments
-	 * @phpstan-return MockObject&T
+	 * @phpstan-phpdoc-additive
+	 * @template RealInstanceType of object
+	 * @param class-string<RealInstanceType> $originalClassName
+	 * @return MockObject&RealInstanceType
 	 */
-	protected function getMockForAbstractClass($originalClassName, array $arguments = [], $mockClassName = '', $callOriginalConstructor = true, $callOriginalClone = true, $callAutoload = true, $mockedMethods = [], $cloneArguments = false) {}
+	protected function getMockForAbstractClass($originalClassName) {}
 
 	/**
-	 * @template T
-	 * @phpstan-param string $wsdlFile
-	 * @phpstan-param class-string<T> $originalClassName
-	 * @phpstan-param string $mockClassName
-	 * @phpstan-param string[] $methods
-	 * @phpstan-param bool $callOriginalConstructor
-	 * @phpstan-param mixed[] $options
-	 * @phpstan-return MockObject&T
+	 * @phpstan-phpdoc-additive
+	 * @template RealInstanceType of object
+	 * @param class-string<RealInstanceType> $originalClassName
+	 * @return MockObject&RealInstanceType
 	 */
-	protected function getMockFromWsdl($wsdlFile, $originalClassName = '', $mockClassName = '', array $methods = [], $callOriginalConstructor = true, array $options = []) {}
+	protected function getMockFromWsdl($wsdlFile, $originalClassName = '') {}
 
 }

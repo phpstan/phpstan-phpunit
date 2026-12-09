@@ -102,6 +102,8 @@ These implement `PHPStan\Rules\Rule<T>` to report errors:
 
 PHPStan stub files that provide generic type information for PHPUnit classes (e.g., `TestCase::createMock<T>()` returns `MockObject&T`).
 
+The stubs are marked with `@phpstan-phpdoc-additive`, so they only add their tags to PHPUnit's own PHPDocs. `PHPUnitStubFilesExtension` loads each stub only for the PHPUnit versions whose PHPDocs lack its tags.
+
 ## Writing Tests
 
 - **Rule tests** extend `PHPStan\Testing\RuleTestCase<T>`. They implement `getRule()` and call `$this->analyse()` with a test data file path and expected errors array. Test data files live in `tests/Rules/PHPUnit/data/`.

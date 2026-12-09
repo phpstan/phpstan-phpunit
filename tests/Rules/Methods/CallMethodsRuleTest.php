@@ -43,12 +43,11 @@ class CallMethodsRuleTest extends RuleTestCase
 				23,
 			];
 		}
-		if ($phpUnitVersion->minVersion(10, 0)->yes()) {
-			$errors[] = [
-				'Method PHPUnit\\Framework\\MockObject\\MockBuilder<StubFilesCallMethods\\Foo>::setMockClassName() invoked with named argument $name, but it\'s not allowed because of @no-named-arguments.',
-				24,
-			];
-		}
+		// PHPUnit declares @no-named-arguments on MockBuilder since 9.4, the tests run on 9.5 and newer
+		$errors[] = [
+			'Method PHPUnit\\Framework\\MockObject\\MockBuilder<StubFilesCallMethods\\Foo>::setMockClassName() invoked with named argument $name, but it\'s not allowed because of @no-named-arguments.',
+			24,
+		];
 
 		$this->analyse([__DIR__ . '/data/stub-files.php'], $errors);
 	}

@@ -32,7 +32,6 @@ parameters:
 		- stubs/ExpectationFailedException.stub
 		- stubs/MockBuilder.stub
 		- stubs/MockObject.stub
-		- stubs/Stub.stub
 		- stubs/TestCase.stub
 	exceptions:
 		uncheckedExceptionRegexes:

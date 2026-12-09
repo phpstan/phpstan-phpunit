@@ -4,17 +4,9 @@ namespace PHPUnit\Framework;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\MockObject\MockBuilder;
-use PHPUnit\Framework\MockObject\Stub;
 
 class TestCase
 {
-
-	/**
-	 * @template T
-	 * @phpstan-param class-string<T> $originalClassName
-	 * @phpstan-return Stub&T
-	 */
-	public function createStub($originalClassName) {}
 
 	/**
 	 * @template T

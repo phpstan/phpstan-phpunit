@@ -1,0 +1,25 @@
+<?php
+
+namespace PHPUnit\Framework\MockObject;
+
+use PHPUnit\Framework\TestCase;
+
+/**
+ * @template MockedType of object
+ *
+ * @no-named-arguments Parameter names are not covered by the backward compatibility promise for PHPUnit
+ */
+class MockBuilder
+{
+
+	/**
+	 * @phpstan-param class-string<MockedType> $type
+	 */
+	public function __construct(TestCase $testCase, string $type) {}
+
+	/**
+	 * @phpstan-return MockObject
+	 */
+	public function getMockForTrait() {}
+
+}

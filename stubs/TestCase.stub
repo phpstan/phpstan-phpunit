@@ -4,41 +4,33 @@ namespace PHPUnit\Framework;
 
 use PHPUnit\Framework\MockObject\MockObject;
 use PHPUnit\Framework\MockObject\MockBuilder;
-use PHPUnit\Framework\MockObject\Stub;
 
 class TestCase
 {
 
 	/**
-	 * @template T
-	 * @phpstan-param class-string<T> $originalClassName
-	 * @phpstan-return Stub&T
-	 */
-	public function createStub($originalClassName) {}
-
-	/**
-	 * @template T
+	 * @template T of object
 	 * @phpstan-param class-string<T> $originalClassName
 	 * @phpstan-return MockObject&T
 	 */
 	public function createMock($originalClassName) {}
 
 	/**
-	 * @template T
+	 * @template T of object
 	 * @phpstan-param class-string<T> $className
 	 * @phpstan-return MockBuilder<T>
 	 */
 	public function getMockBuilder(string $className) {}
 
 	/**
-	 * @template T
+	 * @template T of object
 	 * @phpstan-param class-string<T> $originalClassName
 	 * @phpstan-return MockObject&T
 	 */
 	public function createConfiguredMock($originalClassName) {}
 
 	/**
-	 * @template T
+	 * @template T of object
 	 * @phpstan-param class-string<T> $originalClassName
 	 * @phpstan-param string[] $methods
 	 * @phpstan-return MockObject&T
@@ -46,14 +38,14 @@ class TestCase
 	public function createPartialMock($originalClassName, array $methods) {}
 
 	/**
-	 * @template T
+	 * @template T of object
 	 * @phpstan-param class-string<T> $originalClassName
 	 * @phpstan-return MockObject&T
 	 */
 	public function createTestProxy($originalClassName) {}
 
 	/**
-	 * @template T
+	 * @template T of object
 	 * @phpstan-param class-string<T> $originalClassName
 	 * @phpstan-param mixed[] $arguments
 	 * @phpstan-param string $mockClassName

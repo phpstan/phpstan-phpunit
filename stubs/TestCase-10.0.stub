@@ -1,0 +1,22 @@
+<?php
+
+namespace PHPUnit\Framework;
+
+use PHPUnit\Framework\MockObject\MockObject;
+
+class TestCase
+{
+
+	/**
+	 * @template T
+	 * @phpstan-param string $wsdlFile
+	 * @phpstan-param class-string<T> $originalClassName
+	 * @phpstan-param string $mockClassName
+	 * @phpstan-param string[] $methods
+	 * @phpstan-param bool $callOriginalConstructor
+	 * @phpstan-param mixed[] $options
+	 * @phpstan-return MockObject&T
+	 */
+	protected function getMockFromWsdl($wsdlFile, $originalClassName = '', $mockClassName = '', array $methods = [], $callOriginalConstructor = true, array $options = []) {}
+
+}

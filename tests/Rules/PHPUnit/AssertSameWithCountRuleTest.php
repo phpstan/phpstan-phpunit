@@ -50,6 +50,15 @@ class AssertSameWithCountRuleTest extends RuleTestCase
 		$this->fix(__DIR__ . '/data/assert-same-count-named-arguments.php', __DIR__ . '/data/assert-same-count-named-arguments.php');
 	}
 
+	public function testFirstClassCallable(): void
+	{
+		if (PHP_VERSION_ID < 80100) {
+			self::markTestSkipped('First-class callable syntax requires PHP 8.1.');
+		}
+
+		$this->analyse([__DIR__ . '/data/assert-same-count-first-class-callable.php'], []);
+	}
+
 	public function testNamedArguments(): void
 	{
 		if (PHP_VERSION_ID < 80000) {

@@ -47,6 +47,10 @@ class AssertSameWithCountRule implements Rule
 		}
 
 		$right = $node->getArgs()[1]->value;
+		if ($right instanceof CallLike && $right->isPartialFunctionApplication()) {
+			return [];
+		}
+
 		if (self::isCountFunctionCall($right, $scope)) {
 			return [
 				RuleErrorBuilder::message('You should use assertCount($expectedCount, $variable) instead of assertSame($expectedCount, count($variable)).')

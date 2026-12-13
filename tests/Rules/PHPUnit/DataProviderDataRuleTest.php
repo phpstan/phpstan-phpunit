@@ -228,6 +228,17 @@ class DataProviderDataRuleTest extends RuleTestCase
 			];
 		}
 
+		if ($phpunitVersion >= 10) {
+			$errors[] = [
+				'Parameter #1 $value of method DataProviderDataTestPhp8\TestWithData::testValue() expects int, string given.',
+				115,
+			];
+			$errors[] = [
+				'Parameter #1 $value of method DataProviderDataTestPhp8\TestWithData::testValue() expects int, false given.',
+				116,
+			];
+		}
+
 		$this->analyse([__DIR__ . '/data/data-provider-data-named.php'], $errors);
 	}
 

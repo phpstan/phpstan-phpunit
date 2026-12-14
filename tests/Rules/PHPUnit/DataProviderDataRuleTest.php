@@ -272,6 +272,33 @@ class DataProviderDataRuleTest extends RuleTestCase
 		]);
 	}
 
+	public function testDataProviderWithDependencies(): void
+	{
+		if (PHP_VERSION_ID < 80000) {
+			self::markTestSkipped();
+		}
+
+		$this->phpunitVersion = 10;
+		$this->analyse([__DIR__ . '/data/data-provider-depends.php'], [
+			[
+				'Method DataProviderDepends\FooTest::testWithDependencies() invoked with 2 parameters, 3 required.',
+				17,
+			],
+			[
+				'Method DataProviderDepends\FooTest::testWithDependency() invoked with 1 parameter, 2 required.',
+				17,
+			],
+			[
+				'Parameter #1 $number of method DataProviderDepends\FooTest::testWithDependencies() expects int, string given.',
+				18,
+			],
+			[
+				'Parameter #1 $number of method DataProviderDepends\FooTest::testWithDependency() expects int, string given.',
+				18,
+			],
+		]);
+	}
+
 	public function testTrimmingArgs(): void
 	{
 		$this->phpunitVersion = 10;

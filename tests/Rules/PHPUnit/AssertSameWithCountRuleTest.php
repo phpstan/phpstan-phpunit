@@ -59,6 +59,15 @@ class AssertSameWithCountRuleTest extends RuleTestCase
 		$this->analyse([__DIR__ . '/data/assert-same-count-first-class-callable.php'], []);
 	}
 
+	public function testPartialFunctionApplication(): void
+	{
+		if (PHP_VERSION_ID < 80600) {
+			self::markTestSkipped('Partial function application syntax requires PHP 8.6.');
+		}
+
+		$this->analyse([__DIR__ . '/data/assert-same-count-partial-function-application.php'], []);
+	}
+
 	public function testNamedArguments(): void
 	{
 		if (PHP_VERSION_ID < 80000) {

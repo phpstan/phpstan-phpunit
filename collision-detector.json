@@ -1,4 +1,7 @@
 {
   "scanPaths": ["src", "tests"],
-  "excludePaths": ["tests/Rules/PHPUnit/data/missing-parent-method-calls-partial-function-application.php"]
+  "excludePaths": [
+    "tests/Rules/PHPUnit/data/assert-same-count-partial-function-application.php",
+    "tests/Rules/PHPUnit/data/missing-parent-method-calls-partial-function-application.php"
+  ]
 }

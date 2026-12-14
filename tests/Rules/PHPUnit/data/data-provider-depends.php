@@ -47,4 +47,15 @@ class BarTest extends TestCase
 		return true;
 	}
 
+	public static function provideNumber(): iterable
+	{
+		yield [1];
+	}
+
+	/** @dataProvider provideNumber */
+	#[Depends('testFlag')]
+	public function testWithFlag(int $number, bool $flag): void
+	{
+	}
+
 }

@@ -299,6 +299,21 @@ class DataProviderDataRuleTest extends RuleTestCase
 		]);
 	}
 
+	public function testDependencyAttributeWithUnknownPHPUnitVersion(): void
+	{
+		if (PHP_VERSION_ID < 80000) {
+			self::markTestSkipped();
+		}
+
+		$this->phpunitVersion = null;
+		$this->analyse([__DIR__ . '/data/data-provider-depends.php'], [
+			[
+				'Method DataProviderDepends\BarTest::testWithFlag() invoked with 1 parameter, 2 required.',
+				52,
+			],
+		]);
+	}
+
 	public function testTrimmingArgs(): void
 	{
 		$this->phpunitVersion = 10;

@@ -107,3 +107,21 @@ class TestValidArrayShapeIterable extends TestCase
 	{
 	}
 }
+
+class TestWithData extends TestCase
+{
+
+	#[\PHPUnit\Framework\Attributes\TestWith([1])]
+	#[\PHPUnit\Framework\Attributes\TestWith(['wrong'])]
+	#[\PHPUnit\Framework\Attributes\TestWith(data: [false])]
+	#[\PHPUnit\Framework\Attributes\TestWith(name: 'missing data')]
+	public function testValue(int $value): void
+	{
+	}
+
+	#[\PHPUnit\Framework\Attributes\TestWith(['valid'])]
+	public function testOther(string $value): void
+	{
+	}
+
+}

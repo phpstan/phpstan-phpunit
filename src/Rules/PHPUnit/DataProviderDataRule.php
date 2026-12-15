@@ -9,10 +9,12 @@ use PHPStan\BetterReflection\Reflection\ReflectionMethod;
 use PHPStan\Node\Expr\TypeExpr;
 use PHPStan\Reflection\ClassReflection;
 use PHPStan\Rules\MultipleNodeTypesRule;
+use PHPStan\Type\MixedType;
 use PHPStan\Type\ObjectType;
 use PHPStan\Type\Type;
 use function array_slice;
 use function count;
+use function in_array;
 use function max;
 use const PHP_INT_MAX;
 
@@ -107,7 +109,7 @@ class DataProviderDataRule implements MultipleNodeTypesRule
 			$testMethodsToCheck[] = [
 				$testWithProviderMethod,
 				!$testWithProviderMethod->isVariadic()
-				&& $testWithProviderMethod->getNumberOfParameters() !== $maxNumberOfParameters,
+				&& $this->getProviderParameterCount($testWithProviderMethod) !== $maxNumberOfParameters,
 			];
 		}
 
@@ -129,7 +131,11 @@ class DataProviderDataRule implements MultipleNodeTypesRule
 		}
 
 		foreach ($testMethods as [$testMethod, $trimArgs]) {
-			$numberOfParameters = $testMethod->getNumberOfParameters();
+			$numberOfParameters = $this->getProviderParameterCount($testMethod);
+			$dependencies = $testMethod->getNumberOfParameters() - $numberOfParameters;
+			$parameters = $dependencies > 0
+				? $classReflection->getNativeMethod($testMethod->getName())->getOnlyVariant()->getParameters()
+				: [];
 
 			foreach ($arraysTypes as [$startLine, $arraysType]) {
 				$args = $this->arrayItemsToArgs($arraysType, $numberOfParameters);
@@ -139,6 +145,13 @@ class DataProviderDataRule implements MultipleNodeTypesRule
 
 				if ($trimArgs) {
 					$args = array_slice($args, 0, $numberOfParameters);
+				}
+
+				// PHPUnit appends the results of method dependencies after the data set.
+				for ($i = 0; $i < $dependencies; $i++) {
+					// Only check provider values, even at levels that reject implicit mixed.
+					$parameter = $parameters[count($args)] ?? null;
+					$args[] = new Node\Arg(new TypeExpr($parameter !== null ? $parameter->getType() : new MixedType()));
 				}
 
 				$scope->invokeNodeCallback(new Node\Expr\MethodCall(
@@ -196,6 +209,31 @@ class DataProviderDataRule implements MultipleNodeTypesRule
 		return null;
 	}
 
+	private function getProviderParameterCount(ReflectionMethod $testMethod): int
+	{
+		$count = $testMethod->getNumberOfParameters();
+		if (!$this->PHPUnitVersion->supportsDataProviderAttribute()->yes()) {
+			return $count;
+		}
+
+		foreach ($testMethod->getAttributes() as $attribute) {
+			if (!in_array($attribute->getName(), [
+				'PHPUnit\Framework\Attributes\Depends',
+				'PHPUnit\Framework\Attributes\DependsUsingDeepClone',
+				'PHPUnit\Framework\Attributes\DependsUsingShallowClone',
+				'PHPUnit\Framework\Attributes\DependsExternal',
+				'PHPUnit\Framework\Attributes\DependsExternalUsingDeepClone',
+				'PHPUnit\Framework\Attributes\DependsExternalUsingShallowClone',
+			], true)) {
+				continue;
+			}
+
+			$count--;
+		}
+
+		return max(0, $count);
+	}
+
 	/**
 	 * @param non-empty-array<ReflectionMethod> $testMethods
 	 */
@@ -203,7 +241,7 @@ class DataProviderDataRule implements MultipleNodeTypesRule
 	{
 		$maxNumberOfParameters = null;
 		foreach ($testMethods as $testMethod) {
-			$num = $testMethod->getNumberOfParameters();
+			$num = $this->getProviderParameterCount($testMethod);
 			if ($testMethod->isVariadic()) {
 				return PHP_INT_MAX;
 			}

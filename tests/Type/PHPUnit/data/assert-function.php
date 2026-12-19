@@ -112,7 +112,7 @@ class Foo
 		assertType('array<string>|ArrayObject<int, string>', $e);
 
 		assertNotContains('foo', $f);
-		assertType("array<mixed~'foo'>|Traversable<mixed, mixed>", $f);
+		assertType("array<mixed~'foo'>|Traversable", $f);
 	}
 
 	public function notContainsEquals(array $a, \Traversable $b, iterable $c): void

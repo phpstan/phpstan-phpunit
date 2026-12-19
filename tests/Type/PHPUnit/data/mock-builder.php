@@ -11,6 +11,11 @@ class Foo
 
 }
 
+class Bar
+{
+
+}
+
 final class FinalFoo
 {
 
@@ -38,9 +43,43 @@ class FooMockBuilder extends MockBuilder
 	}
 
 	/**
+	 * @return MockBuilder<Bar>
+	 */
+	public function forBar(): MockBuilder
+	{
+		throw new \LogicException();
+	}
+
+	public function withSelf(): self
+	{
+		return $this;
+	}
+
+	/**
+	 * @return static
+	 */
+	public function withStatic(): self
+	{
+		return $this;
+	}
+
+	/**
 	 * @return never
 	 */
 	public function fail()
+	{
+		throw new \LogicException();
+	}
+
+}
+
+class FooMockBuilderFactory
+{
+
+	/**
+	 * @return MockBuilder<Foo>
+	 */
+	public function disableOriginalConstructor(): MockBuilder
 	{
 		throw new \LogicException();
 	}
@@ -60,6 +99,23 @@ class FooTest extends TestCase
 		assertType('int', $fooMockBuilder->getMockCount());
 		assertType('MockBuilderTypes\\FooMockBuilder|null', $fooMockBuilder->getMockOrNull());
 		assertType('object', $fooMockBuilder->getMockObject());
+		assertType('MockBuilderTypes\\FooMockBuilder', $fooMockBuilder->withSelf());
+		assertType('MockBuilderTypes\\FooMockBuilder', $fooMockBuilder->withStatic());
+		assertType('MockBuilderTypes\\FooMockBuilder', $fooMockBuilder->onlyMethods([])->disableOriginalConstructor());
+	}
+
+	public function testMethodReturningBuilderForAnotherClass(FooMockBuilder $fooMockBuilder): void
+	{
+		assertType('PHPUnit\\Framework\\MockObject\\MockBuilder<MockBuilderTypes\\Bar>', $fooMockBuilder->forBar());
+		assertType('MockBuilderTypes\\Bar&PHPUnit\\Framework\\MockObject\\MockObject', $fooMockBuilder->forBar()->getMock());
+	}
+
+	/**
+	 * @param MockBuilder<Foo>|FooMockBuilderFactory $builderOrFactory
+	 */
+	public function testUnionWithOtherClass($builderOrFactory): void
+	{
+		assertType('PHPUnit\\Framework\\MockObject\\MockBuilder<MockBuilderTypes\\Foo>', $builderOrFactory->disableOriginalConstructor());
 	}
 
 	public function testNeverReturningMethod(FooMockBuilder $fooMockBuilder): void

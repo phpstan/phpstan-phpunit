@@ -421,6 +421,7 @@ class DataProviderDataRuleTest extends RuleTestCase
 		yield [null, null];
 		yield [12, 5];
 		yield [13, 3];
+		yield [13, null];
 	}
 
 	/**

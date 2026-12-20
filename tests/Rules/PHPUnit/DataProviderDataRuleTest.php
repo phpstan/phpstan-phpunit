@@ -237,6 +237,18 @@ class DataProviderDataRuleTest extends RuleTestCase
 				'Parameter #1 $value of method DataProviderDataTestPhp8\TestWithData::testValue() expects int, false given.',
 				116,
 			];
+			$errors[] = [
+				'Method DataProviderDataTestPhp8\TestWithData::testArgumentCount() invoked with 0 parameters, 1 required.',
+				127,
+			];
+			$errors[] = [
+				'Method DataProviderDataTestPhp8\TestWithData::testArgumentCount() invoked with 2 parameters, 1 required.',
+				128,
+			];
+			$errors[] = [
+				'Parameter #3 ...$rest of method DataProviderDataTestPhp8\TestWithData::testVariadic() expects string, int given.',
+				134,
+			];
 		}
 
 		$this->analyse([__DIR__ . '/data/data-provider-data-named.php'], $errors);

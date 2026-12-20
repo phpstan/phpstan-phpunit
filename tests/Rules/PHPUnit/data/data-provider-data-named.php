@@ -124,4 +124,16 @@ class TestWithData extends TestCase
 	{
 	}
 
+	#[\PHPUnit\Framework\Attributes\TestWith([])]
+	#[\PHPUnit\Framework\Attributes\TestWith([1, 2])]
+	public function testArgumentCount(int $value): void
+	{
+	}
+
+	#[\PHPUnit\Framework\Attributes\TestWith([1, 'first', 'second'])]
+	#[\PHPUnit\Framework\Attributes\TestWith([1, 'first', 2])]
+	public function testVariadic(int $value, string ...$rest): void
+	{
+	}
+
 }

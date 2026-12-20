@@ -75,8 +75,23 @@ class DataProviderDataRule implements MultipleNodeTypesRule
 					continue;
 				}
 
+				$testWith = $testMethod->getAttributesByName('PHPUnit\Framework\Attributes\TestWith');
+				if ($testWith === []) {
+					return [];
+				}
+
+				// PHPUnit uses provider data instead of TestWith rows when both are present.
+				if (
+					$testMethod->getAttributesByName('PHPUnit\Framework\Attributes\DataProvider') !== []
+					|| $testMethod->getAttributesByName('PHPUnit\Framework\Attributes\DataProviderExternal') !== []
+					|| ($this->PHPUnitVersion->supportsDataProviderClosureAttribute()->yes()
+						&& $testMethod->getAttributesByName('PHPUnit\Framework\Attributes\DataProviderClosure') !== [])
+				) {
+					return [];
+				}
+
 				$rows = [];
-				foreach ($testMethod->getAttributesByName('PHPUnit\Framework\Attributes\TestWith') as $attribute) {
+				foreach ($testWith as $attribute) {
 					$args = $attribute->getArgumentsExpressions();
 					$data = $args[0] ?? $args['data'] ?? null;
 					if ($data === null) {

@@ -432,7 +432,15 @@ class DataProviderDataRuleTest extends RuleTestCase
 		$this->phpunitVersion = $major;
 		$this->phpunitMinorVersion = $minor;
 
-		$this->analyse([__DIR__ . '/data/data-provider-closure.php'], []);
+		$errors = [];
+		if ($major >= 10) {
+			$errors[] = [
+				'Parameter #1 $value of method DataProviderClosureTest\DataTest::testWithClosure() expects int, string given.',
+				166,
+			];
+		}
+
+		$this->analyse([__DIR__ . '/data/data-provider-closure.php'], $errors);
 	}
 
 	static public function provideNamedArgumentPHPUnitVersions(): iterable

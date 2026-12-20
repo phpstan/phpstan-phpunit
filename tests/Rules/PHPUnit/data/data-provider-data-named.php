@@ -136,4 +136,21 @@ class TestWithData extends TestCase
 	{
 	}
 
+	#[DataProvider('values')]
+	#[\PHPUnit\Framework\Attributes\TestWith(['ignored'])]
+	public function testWithProvider(int $value): void
+	{
+	}
+
+	#[\PHPUnit\Framework\Attributes\TestWith(['ignored'])]
+	#[\PHPUnit\Framework\Attributes\DataProviderExternal(self::class, 'values')]
+	public function testWithExternalProvider(int $value): void
+	{
+	}
+
+	public static function values(): array
+	{
+		return [[1]];
+	}
+
 }

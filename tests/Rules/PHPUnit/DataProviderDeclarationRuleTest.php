@@ -111,6 +111,42 @@ class DataProviderDeclarationRuleTest extends RuleTestCase
 		];
 	}
 
+	public function testNumericDataProviderName(): void
+	{
+		$this->phpunitVersion = 10;
+
+		$this->analyse([__DIR__ . '/data/data-provider-numeric-name.php'], [
+			[
+				'@dataProvider 123 related method not found.',
+				10,
+			],
+			[
+				'@dataProvider 01 related method not found.',
+				15,
+			],
+			[
+				'@dataProvider 456 related method not found.',
+				23,
+			],
+			[
+				'@dataProvider 0 related method not found.',
+				27,
+			],
+			[
+				'@dataProvider -1 related method not found.',
+				32,
+			],
+			[
+				'@dataProvider 9223372036854775808 related method not found.',
+				37,
+			],
+			[
+				'@dataProvider -9223372036854775809 related method not found.',
+				42,
+			],
+		]);
+	}
+
 	public function testFixDataProviderStatic(): void
 	{
 		$this->phpunitVersion = 10;

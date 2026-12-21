@@ -60,7 +60,7 @@ class DataProviderHelper
 	/**
 	 * @param ReflectionMethod|ClassMethod $testMethod
 	 *
-	 * @return iterable<array{ClassReflection|null, string, int}>
+	 * @return iterable<int|string, array{ClassReflection|null, string, int}>
 	 */
 	public function getDataProviderMethods(
 		Scope $scope,
@@ -324,7 +324,7 @@ class DataProviderHelper
 	}
 
 	/**
-	 * @return array<string, array{ClassReflection, string, int}>|null
+	 * @return array<int|string, array{ClassReflection, string, int}>|null
 	 */
 	private function parseDataProviderAttribute(Attribute $attribute, ClassReflection $classReflection): ?array
 	{
@@ -348,7 +348,7 @@ class DataProviderHelper
 	/**
 	 * @param ReflectionMethod|ClassMethod $node
 	 *
-	 * @return iterable<array{ClassReflection|null, string, int}>
+	 * @return iterable<int|string, array{ClassReflection|null, string, int}>
 	 */
 	private function yieldDataProviderAttributes($node, ClassReflection $classReflection): iterable
 	{
@@ -396,7 +396,7 @@ class DataProviderHelper
 	/**
 	 * @param ReflectionMethod|ClassMethod $node
 	 *
-	 * @return iterable<array{ClassReflection|null, string, int}>
+	 * @return iterable<string, array{ClassReflection|null, string, int}>
 	 */
 	private function yieldDataProviderAnnotations($node, Scope $scope, ClassReflection $classReflection): iterable
 	{

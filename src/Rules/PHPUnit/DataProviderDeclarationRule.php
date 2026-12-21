@@ -62,7 +62,7 @@ class DataProviderDeclarationRule implements Rule
 			$errors = array_merge(
 				$errors,
 				$this->dataProviderHelper->processDataProvider(
-					$dataProviderValue,
+					(string) $dataProviderValue,
 					$dataProviderClassReflection,
 					$dataProviderMethodName,
 					$lineNumber,

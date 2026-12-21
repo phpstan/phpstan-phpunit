@@ -8,6 +8,7 @@ use ReflectionException;
 use function dirname;
 use function explode;
 use function file_get_contents;
+use function is_string;
 use function json_decode;
 
 class PHPUnitVersionDetector
@@ -36,7 +37,7 @@ class PHPUnitVersionDetector
 			if ($composerJson !== false) {
 				$json = json_decode($composerJson, true);
 				$version = $json['extra']['branch-alias']['dev-main'] ?? null;
-				if ($version !== null) {
+				if (is_string($version)) {
 					$versionParts = explode('.', $version);
 					$majorVersion = (int) $versionParts[0];
 					$minorVersion = (int) $versionParts[1];

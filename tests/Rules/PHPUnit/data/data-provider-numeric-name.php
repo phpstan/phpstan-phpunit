@@ -23,4 +23,24 @@ class ExampleTest extends TestCase
 	public function testAnnotation(): void
 	{
 	}
+
+	#[DataProvider('0')]
+	public function testZero(): void
+	{
+	}
+
+	#[DataProvider('-1')]
+	public function testNegative(): void
+	{
+	}
+
+	#[DataProvider('9223372036854775808')]
+	public function testPositiveOverflow(): void
+	{
+	}
+
+	#[DataProvider('-9223372036854775809')]
+	public function testNegativeOverflow(): void
+	{
+	}
 }

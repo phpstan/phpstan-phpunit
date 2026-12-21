@@ -128,6 +128,22 @@ class DataProviderDeclarationRuleTest extends RuleTestCase
 				'@dataProvider 456 related method not found.',
 				23,
 			],
+			[
+				'@dataProvider 0 related method not found.',
+				27,
+			],
+			[
+				'@dataProvider -1 related method not found.',
+				32,
+			],
+			[
+				'@dataProvider 9223372036854775808 related method not found.',
+				37,
+			],
+			[
+				'@dataProvider -9223372036854775809 related method not found.',
+				42,
+			],
 		]);
 	}
 

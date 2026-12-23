@@ -113,8 +113,8 @@ class TestWithData extends TestCase
 
 	#[\PHPUnit\Framework\Attributes\TestWith([1])]
 	#[\PHPUnit\Framework\Attributes\TestWith(['wrong'])]
-	#[\PHPUnit\Framework\Attributes\TestWith(data: [false])]
 	#[\PHPUnit\Framework\Attributes\TestWith(name: 'missing data')]
+	#[\PHPUnit\Framework\Attributes\TestWith(data: [false])]
 	public function testValue(int $value): void
 	{
 	}

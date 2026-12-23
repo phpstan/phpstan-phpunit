@@ -235,7 +235,7 @@ class DataProviderDataRuleTest extends RuleTestCase
 			];
 			$errors[] = [
 				'Parameter #1 $value of method DataProviderDataTestPhp8\TestWithData::testValue() expects int, false given.',
-				116,
+				117,
 			];
 			$errors[] = [
 				'Method DataProviderDataTestPhp8\TestWithData::testArgumentCount() invoked with 0 parameters, 1 required.',

@@ -159,4 +159,12 @@ final class DataTest extends TestCase
 	public function notATest(int $a): void
 	{
 	}
+
+	#[DataProviderClosure(static function (): array {
+		return [[1]];
+	})]
+	#[\PHPUnit\Framework\Attributes\TestWith(['ignored'])]
+	public function testWithClosure(int $value): void
+	{
+	}
 }

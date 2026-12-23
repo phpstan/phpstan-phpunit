@@ -228,6 +228,43 @@ class DataProviderDataRuleTest extends RuleTestCase
 			];
 		}
 
+		if ($phpunitVersion >= 10) {
+			$errors[] = [
+				'Parameter #1 $value of method DataProviderDataTestPhp8\TestWithData::testValue() expects int, string given.',
+				115,
+			];
+			$errors[] = [
+				'Parameter #1 $value of method DataProviderDataTestPhp8\TestWithData::testValue() expects int, false given.',
+				117,
+			];
+			$errors[] = [
+				'Method DataProviderDataTestPhp8\TestWithData::testArgumentCount() invoked with 0 parameters, 1 required.',
+				127,
+			];
+			$errors[] = [
+				'Method DataProviderDataTestPhp8\TestWithData::testArgumentCount() invoked with 2 parameters, 1 required.',
+				128,
+			];
+			$errors[] = [
+				'Parameter #3 ...$rest of method DataProviderDataTestPhp8\TestWithData::testVariadic() expects string, int given.',
+				134,
+			];
+			$errors[] = [
+				$phpunitVersion >= 11
+					? 'Parameter $value of method DataProviderDataTestPhp8\TestWithMoreData::testMore() expects int, string given.'
+					: 'Parameter #1 $value of method DataProviderDataTestPhp8\TestWithMoreData::testMore() expects int, string given.',
+				163,
+			];
+			$errors[] = [
+				'Parameter #1 $value of method DataProviderDataTestPhp8\TestWithMoreData::testMore() expects int, string given.',
+				164,
+			];
+			$errors[] = [
+				'Parameter #1 $value of method DataProviderDataTestPhp8\AbstractTestWithData::testInherited() expects int, string given.',
+				180,
+			];
+		}
+
 		$this->analyse([__DIR__ . '/data/data-provider-data-named.php'], $errors);
 	}
 
@@ -398,6 +435,7 @@ class DataProviderDataRuleTest extends RuleTestCase
 		yield [null, null];
 		yield [12, 5];
 		yield [13, 3];
+		yield [13, null];
 	}
 
 	/**
@@ -409,12 +447,22 @@ class DataProviderDataRuleTest extends RuleTestCase
 		$this->phpunitVersion = $major;
 		$this->phpunitMinorVersion = $minor;
 
-		$this->analyse([__DIR__ . '/data/data-provider-closure.php'], []);
+		$errors = [];
+		// TestWith rows are only used when the PHPUnit version is known to lack #[DataProviderClosure]
+		if ($major >= 10 && $minor !== null) {
+			$errors[] = [
+				'Parameter #1 $value of method DataProviderClosureTest\DataTest::testWithClosure() expects int, string given.',
+				166,
+			];
+		}
+
+		$this->analyse([__DIR__ . '/data/data-provider-closure.php'], $errors);
 	}
 
 	static public function provideNamedArgumentPHPUnitVersions(): iterable
 	{
 		yield [null]; // unknown phpunit version
+		yield [9]; // PHPUnit 9.x does not support attributes
 
 		if (PHP_VERSION_ID >= 80100) {
 			yield [10]; // PHPUnit 10.x requires PHP 8.1+

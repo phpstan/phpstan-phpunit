@@ -107,3 +107,84 @@ class TestValidArrayShapeIterable extends TestCase
 	{
 	}
 }
+
+class TestWithData extends TestCase
+{
+
+	#[\PHPUnit\Framework\Attributes\TestWith([1])]
+	#[\PHPUnit\Framework\Attributes\TestWith(['wrong'])]
+	#[\PHPUnit\Framework\Attributes\TestWith(name: 'missing data')]
+	#[\PHPUnit\Framework\Attributes\TestWith(data: [false])]
+	public function testValue(int $value): void
+	{
+	}
+
+	#[\PHPUnit\Framework\Attributes\TestWith(['valid'])]
+	public function testOther(string $value): void
+	{
+	}
+
+	#[\PHPUnit\Framework\Attributes\TestWith([])]
+	#[\PHPUnit\Framework\Attributes\TestWith([1, 2])]
+	public function testArgumentCount(int $value): void
+	{
+	}
+
+	#[\PHPUnit\Framework\Attributes\TestWith([1, 'first', 'second'])]
+	#[\PHPUnit\Framework\Attributes\TestWith([1, 'first', 2])]
+	public function testVariadic(int $value, string ...$rest): void
+	{
+	}
+
+	#[DataProvider('values')]
+	#[\PHPUnit\Framework\Attributes\TestWith(['ignored'])]
+	public function testWithProvider(int $value): void
+	{
+	}
+
+	#[\PHPUnit\Framework\Attributes\TestWith(['ignored'])]
+	#[\PHPUnit\Framework\Attributes\DataProviderExternal(self::class, 'values')]
+	public function testWithExternalProvider(int $value): void
+	{
+	}
+
+	public static function values(): array
+	{
+		return [[1]];
+	}
+
+}
+
+class TestWithMoreData extends TestCase
+{
+
+	private const ROW = ['constant'];
+
+	#[\PHPUnit\Framework\Attributes\TestWith(['value' => 'named'])]
+	#[\PHPUnit\Framework\Attributes\TestWith(self::ROW)]
+	#[\PHPUnit\Framework\Attributes\TestWith(name: 'named row', data: [1])]
+	public function testMore(int $value): void
+	{
+	}
+
+	#[\PHPUnit\Framework\Attributes\TestWith(['notATest'])]
+	public function notATest(int $value): void
+	{
+	}
+
+}
+
+abstract class AbstractTestWithData extends TestCase
+{
+
+	#[\PHPUnit\Framework\Attributes\TestWith(['inherited'])]
+	public function testInherited(int $value): void
+	{
+	}
+
+}
+
+class ConcreteTestWithData extends AbstractTestWithData
+{
+
+}

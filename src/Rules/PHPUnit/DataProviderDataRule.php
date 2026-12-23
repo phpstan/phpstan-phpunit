@@ -41,7 +41,7 @@ class DataProviderDataRule implements MultipleNodeTypesRule
 
 	public function getNodeTypes(): array
 	{
-		return [Node\Stmt\Return_::class, Node\Expr\Yield_::class, Node\Expr\YieldFrom::class];
+		return [Node\Stmt\ClassMethod::class, Node\Stmt\Return_::class, Node\Expr\Yield_::class, Node\Expr\YieldFrom::class];
 	}
 
 	public function getNodeType(): string
@@ -52,7 +52,8 @@ class DataProviderDataRule implements MultipleNodeTypesRule
 	public function processNode(Node $node, Scope $scope): array
 	{
 		if (
-			!$node instanceof Node\Stmt\Return_
+			!$node instanceof Node\Stmt\ClassMethod
+			&& !$node instanceof Node\Stmt\Return_
 			&& !$node instanceof Node\Expr\Yield_
 			&& !$node instanceof Node\Expr\YieldFrom
 		) {
@@ -61,6 +62,17 @@ class DataProviderDataRule implements MultipleNodeTypesRule
 
 		$classReflection = $scope->getClassReflection();
 		if ($classReflection === null) {
+			return [];
+		}
+
+		if ($node instanceof Node\Stmt\ClassMethod) {
+			$testMethod = $this->testMethodsHelper->getTestMethodReflection($classReflection, $classReflection->getNativeMethod($node->name->toString()), $scope);
+			if ($testMethod === null || !$this->PHPUnitVersion->supportsDataProviderAttribute()->yes()) {
+				return [];
+			}
+
+			$this->checkDataProviderData($this->buildArrayTypesFromTestWith($testMethod, $scope), $scope, $classReflection, [[$testMethod, false]]);
+
 			return [];
 		}
 
@@ -73,7 +85,7 @@ class DataProviderDataRule implements MultipleNodeTypesRule
 
 			[$testMethod, $validateArgumentCount] = $testMethodWithProviderClosure;
 			$this->checkDataProviderData(
-				$node,
+				$this->buildArrayTypesFromNode($node, $scope),
 				$scope,
 				$classReflection,
 				[[$testMethod, !$validateArgumentCount && !$testMethod->isVariadic()]],
@@ -111,19 +123,18 @@ class DataProviderDataRule implements MultipleNodeTypesRule
 			];
 		}
 
-		$this->checkDataProviderData($node, $scope, $classReflection, $testMethodsToCheck);
+		$this->checkDataProviderData($this->buildArrayTypesFromNode($node, $scope), $scope, $classReflection, $testMethodsToCheck);
 
 		return [];
 	}
 
 	/**
-	 * @param Node\Stmt\Return_|Node\Expr\Yield_|Node\Expr\YieldFrom $node
+	 * @param list<list{int, Type}> $arraysTypes
 	 * @param Scope&NodeCallbackInvoker $scope
 	 * @param list<array{ReflectionMethod, bool}> $testMethods test methods with a flag whether to trim arguments to the number of parameters
 	 */
-	private function checkDataProviderData(Node $node, Scope $scope, ClassReflection $classReflection, array $testMethods): void
+	private function checkDataProviderData(array $arraysTypes, Scope $scope, ClassReflection $classReflection, array $testMethods): void
 	{
-		$arraysTypes = $this->buildArrayTypesFromNode($node, $scope);
 		if ($arraysTypes === []) {
 			return;
 		}
@@ -263,6 +274,42 @@ class DataProviderDataRule implements MultipleNodeTypesRule
 		}
 
 		return $args;
+	}
+
+	/**
+	 * Builds the rows of the #[TestWith] attributes PHPUnit passes to the test method,
+	 * unless a data provider takes precedence over them.
+	 *
+	 * @return list<list{int, Type}>
+	 */
+	private function buildArrayTypesFromTestWith(ReflectionMethod $testMethod, Scope $scope): array
+	{
+		$dataProviderAttributes = [
+			'PHPUnit\Framework\Attributes\DataProvider',
+			'PHPUnit\Framework\Attributes\DataProviderExternal',
+		];
+		if (!$this->PHPUnitVersion->supportsDataProviderClosureAttribute()->no()) {
+			$dataProviderAttributes[] = 'PHPUnit\Framework\Attributes\DataProviderClosure';
+		}
+
+		foreach ($dataProviderAttributes as $dataProviderAttribute) {
+			if ($testMethod->getAttributesByName($dataProviderAttribute) !== []) {
+				return [];
+			}
+		}
+
+		$arraysTypes = [];
+		foreach ($testMethod->getAttributesByName('PHPUnit\Framework\Attributes\TestWith') as $attribute) {
+			$args = $attribute->getArgumentsExpressions();
+			$data = $args[0] ?? $args['data'] ?? null;
+			if ($data === null) {
+				continue;
+			}
+
+			$arraysTypes[] = [$data->getStartLine(), $scope->getType($data)];
+		}
+
+		return $arraysTypes;
 	}
 
 	/**

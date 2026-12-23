@@ -154,3 +154,37 @@ class TestWithData extends TestCase
 	}
 
 }
+
+class TestWithMoreData extends TestCase
+{
+
+	private const ROW = ['constant'];
+
+	#[\PHPUnit\Framework\Attributes\TestWith(['value' => 'named'])]
+	#[\PHPUnit\Framework\Attributes\TestWith(self::ROW)]
+	#[\PHPUnit\Framework\Attributes\TestWith(name: 'named row', data: [1])]
+	public function testMore(int $value): void
+	{
+	}
+
+	#[\PHPUnit\Framework\Attributes\TestWith(['notATest'])]
+	public function notATest(int $value): void
+	{
+	}
+
+}
+
+abstract class AbstractTestWithData extends TestCase
+{
+
+	#[\PHPUnit\Framework\Attributes\TestWith(['inherited'])]
+	public function testInherited(int $value): void
+	{
+	}
+
+}
+
+class ConcreteTestWithData extends AbstractTestWithData
+{
+
+}

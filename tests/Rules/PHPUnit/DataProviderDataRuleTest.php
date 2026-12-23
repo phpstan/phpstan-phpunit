@@ -249,6 +249,20 @@ class DataProviderDataRuleTest extends RuleTestCase
 				'Parameter #3 ...$rest of method DataProviderDataTestPhp8\TestWithData::testVariadic() expects string, int given.',
 				134,
 			];
+			$errors[] = [
+				$phpunitVersion >= 11
+					? 'Parameter $value of method DataProviderDataTestPhp8\TestWithMoreData::testMore() expects int, string given.'
+					: 'Parameter #1 $value of method DataProviderDataTestPhp8\TestWithMoreData::testMore() expects int, string given.',
+				163,
+			];
+			$errors[] = [
+				'Parameter #1 $value of method DataProviderDataTestPhp8\TestWithMoreData::testMore() expects int, string given.',
+				164,
+			];
+			$errors[] = [
+				'Parameter #1 $value of method DataProviderDataTestPhp8\AbstractTestWithData::testInherited() expects int, string given.',
+				180,
+			];
 		}
 
 		$this->analyse([__DIR__ . '/data/data-provider-data-named.php'], $errors);
@@ -434,7 +448,8 @@ class DataProviderDataRuleTest extends RuleTestCase
 		$this->phpunitMinorVersion = $minor;
 
 		$errors = [];
-		if ($major >= 10) {
+		// TestWith rows are only used when the PHPUnit version is known to lack #[DataProviderClosure]
+		if ($major >= 10 && $minor !== null) {
 			$errors[] = [
 				'Parameter #1 $value of method DataProviderClosureTest\DataTest::testWithClosure() expects int, string given.',
 				166,
@@ -447,6 +462,7 @@ class DataProviderDataRuleTest extends RuleTestCase
 	static public function provideNamedArgumentPHPUnitVersions(): iterable
 	{
 		yield [null]; // unknown phpunit version
+		yield [9]; // PHPUnit 9.x does not support attributes
 
 		if (PHP_VERSION_ID >= 80100) {
 			yield [10]; // PHPUnit 10.x requires PHP 8.1+

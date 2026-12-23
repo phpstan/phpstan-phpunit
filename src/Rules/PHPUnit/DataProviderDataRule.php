@@ -66,43 +66,12 @@ class DataProviderDataRule implements MultipleNodeTypesRule
 		}
 
 		if ($node instanceof Node\Stmt\ClassMethod) {
-			if ($node->attrGroups === [] || !$this->PHPUnitVersion->supportsDataProviderAttribute()->yes()) {
+			$testMethod = $this->testMethodsHelper->getTestMethodReflection($classReflection, $classReflection->getNativeMethod($node->name->toString()), $scope);
+			if ($testMethod === null || !$this->PHPUnitVersion->supportsDataProviderAttribute()->yes()) {
 				return [];
 			}
 
-			foreach ($this->testMethodsHelper->getTestMethods($classReflection, $scope) as $testMethod) {
-				if ($testMethod->getName() !== $node->name->toString()) {
-					continue;
-				}
-
-				$testWith = $testMethod->getAttributesByName('PHPUnit\Framework\Attributes\TestWith');
-				if ($testWith === []) {
-					return [];
-				}
-
-				// PHPUnit uses provider data instead of TestWith rows when both are present.
-				if (
-					$testMethod->getAttributesByName('PHPUnit\Framework\Attributes\DataProvider') !== []
-					|| $testMethod->getAttributesByName('PHPUnit\Framework\Attributes\DataProviderExternal') !== []
-					|| ($this->PHPUnitVersion->supportsDataProviderClosureAttribute()->yes()
-						&& $testMethod->getAttributesByName('PHPUnit\Framework\Attributes\DataProviderClosure') !== [])
-				) {
-					return [];
-				}
-
-				$rows = [];
-				foreach ($testWith as $attribute) {
-					$args = $attribute->getArgumentsExpressions();
-					$data = $args[0] ?? $args['data'] ?? null;
-					if ($data === null) {
-						continue;
-					}
-
-					$rows[] = [$data->getStartLine(), $scope->getType($data)];
-				}
-				$this->checkDataProviderData($rows, $scope, $classReflection, [[$testMethod, false]]);
-				break;
-			}
+			$this->checkDataProviderData($this->buildArrayTypesFromTestWith($testMethod, $scope), $scope, $classReflection, [[$testMethod, false]]);
 
 			return [];
 		}
@@ -305,6 +274,42 @@ class DataProviderDataRule implements MultipleNodeTypesRule
 		}
 
 		return $args;
+	}
+
+	/**
+	 * Builds the rows of the #[TestWith] attributes PHPUnit passes to the test method,
+	 * unless a data provider takes precedence over them.
+	 *
+	 * @return list<list{int, Type}>
+	 */
+	private function buildArrayTypesFromTestWith(ReflectionMethod $testMethod, Scope $scope): array
+	{
+		$dataProviderAttributes = [
+			'PHPUnit\Framework\Attributes\DataProvider',
+			'PHPUnit\Framework\Attributes\DataProviderExternal',
+		];
+		if (!$this->PHPUnitVersion->supportsDataProviderClosureAttribute()->no()) {
+			$dataProviderAttributes[] = 'PHPUnit\Framework\Attributes\DataProviderClosure';
+		}
+
+		foreach ($dataProviderAttributes as $dataProviderAttribute) {
+			if ($testMethod->getAttributesByName($dataProviderAttribute) !== []) {
+				return [];
+			}
+		}
+
+		$arraysTypes = [];
+		foreach ($testMethod->getAttributesByName('PHPUnit\Framework\Attributes\TestWith') as $attribute) {
+			$args = $attribute->getArgumentsExpressions();
+			$data = $args[0] ?? $args['data'] ?? null;
+			if ($data === null) {
+				continue;
+			}
+
+			$arraysTypes[] = [$data->getStartLine(), $scope->getType($data)];
+		}
+
+		return $arraysTypes;
 	}
 
 	/**

@@ -6,6 +6,7 @@ use PhpParser\Node;
 use PHPStan\Analyser\Scope;
 use PHPStan\Node\InClassNode;
 use PHPStan\Reflection\ReflectionProvider;
+use PHPStan\Rules\IdentifierRuleError;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
 use PHPUnit\Framework\TestCase;
@@ -85,7 +86,76 @@ class ClassCoversExistsRule implements Rule
 			);
 		}
 
+		foreach ($node->getOriginalNode()->attrGroups as $group) {
+			foreach ($group->attrs as $attribute) {
+				$error = $this->checkCoverageAttribute($attribute, $scope);
+				if ($error === null) {
+					continue;
+				}
+
+				$errors[] = $error;
+			}
+		}
+
 		return $errors;
+	}
+
+	private function checkCoverageAttribute(Node\Attribute $attribute, Scope $scope): ?IdentifierRuleError
+	{
+		$name = $attribute->name->toLowerString();
+		$isMethod = $name === 'phpunit\\framework\\attributes\\coversmethod';
+		if (!$isMethod && $name !== 'phpunit\\framework\\attributes\\coversclass') {
+			return null;
+		}
+
+		$className = $this->getStringArgument($attribute, $scope, 0, 'className');
+		if ($className === null) {
+			return null;
+		}
+
+		$label = $isMethod ? '#[CoversMethod]' : '#[CoversClass]';
+		if (!$this->reflectionProvider->hasClass($className)) {
+			return RuleErrorBuilder::message(sprintf('%s references an invalid class %s.', $label, $className))
+				->identifier('phpunit.coversClass')
+				->line($attribute->getStartLine())
+				->build();
+		}
+
+		$reflection = $this->reflectionProvider->getClass($className);
+		if ($reflection->isInterface()) {
+			return RuleErrorBuilder::message(sprintf('%s references an interface %s.', $label, $className))
+				->identifier('phpunit.coversInterface')
+				->line($attribute->getStartLine())
+				->build();
+		}
+
+		if (!$isMethod) {
+			return null;
+		}
+
+		$method = $this->getStringArgument($attribute, $scope, 1, 'methodName');
+		if ($method === null || $reflection->hasMethod($method)) {
+			return null;
+		}
+
+		return RuleErrorBuilder::message(sprintf('#[CoversMethod] references an invalid method %s::%s.', $className, $method))
+			->identifier('phpunit.coversMethod')
+			->line($attribute->getStartLine())
+			->build();
+	}
+
+	private function getStringArgument(Node\Attribute $attribute, Scope $scope, int $position, string $name): ?string
+	{
+		foreach ($attribute->args as $index => $arg) {
+			if ($arg->name !== null ? $arg->name->toString() !== $name : $index !== $position) {
+				continue;
+			}
+
+			$strings = $scope->getType($arg->value)->getConstantStrings();
+			return count($strings) === 1 ? $strings[0]->getValue() : null;
+		}
+
+		return null;
 	}
 
 }

@@ -21,6 +21,28 @@ class ClassCoversExistsRuleTest extends RuleTestCase
 		);
 	}
 
+	public function testCoverageAttributes(): void
+	{
+		$this->analyse([__DIR__ . '/data/coverage-attributes.php'], [
+			[
+				'#[CoversClass] references an invalid class CoverageAttributes\Missing.',
+				13,
+			],
+			[
+				'#[CoversClass] references an interface DateTimeInterface.',
+				14,
+			],
+			[
+				'#[CoversMethod] references an invalid method DateTime::missing.',
+				15,
+			],
+			[
+				'#[CoversMethod] references an invalid class CoverageAttributes\Missing.',
+				16,
+			],
+		]);
+	}
+
 	public function testRule(): void
 	{
 		$this->analyse([__DIR__ . '/data/class-coverage.php'], [

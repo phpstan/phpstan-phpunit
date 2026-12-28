@@ -4,6 +4,7 @@ namespace PHPStan\Rules\PHPUnit;
 
 use PHPStan\Rules\Rule;
 use PHPStan\Testing\RuleTestCase;
+use const PHP_VERSION_ID;
 
 /**
  * @extends RuleTestCase<AssertEqualsIsDiscouragedRule>
@@ -34,8 +35,32 @@ final class AssertEqualsIsDiscouragedRuleTest extends RuleTestCase
 		]);
 	}
 
+	public function testCount(): void
+	{
+		$countMessage = 'You should use assertCount($expectedCount, $variable) instead of assertEquals($expectedCount, count($variable)).';
+		$this->analyse([__DIR__ . '/data/assert-equals-count.php'], [
+			[$countMessage, 20],
+			['You should use assertCount($expectedCount, $variable) instead of assertEquals($expectedCount, $variable->count()).', 21],
+			[$countMessage, 22],
+			[$countMessage, 23],
+			[$countMessage, 24],
+			[self::ERROR_MESSAGE_EQUALS, 27],
+			[self::ERROR_MESSAGE_EQUALS, 37],
+		]);
+	}
+
+	public function testCountFirstClassCallable(): void
+	{
+		if (PHP_VERSION_ID < 80100) {
+			self::markTestSkipped('First-class callable syntax requires PHP 8.1.');
+		}
+
+		$this->analyse([__DIR__ . '/data/assert-equals-count-first-class-callable.php'], []);
+	}
+
 	public function testFix(): void
 	{
+		$this->fix(__DIR__ . '/data/assert-equals-count-fixable.php', __DIR__ . '/data/assert-equals-count-fixable.php.fixed');
 		$this->fix(__DIR__ . '/data/assert-equals-is-discouraged-fixable.php', __DIR__ . '/data/assert-equals-is-discouraged-fixable.php.fixed');
 	}
 

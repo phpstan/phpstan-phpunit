@@ -48,7 +48,21 @@ class AssertEqualsIsDiscouragedRule implements Rule
 			return [];
 		}
 
-		$leftType = TypeCombinator::removeNull($scope->getType($node->getArgs()[0]->value));
+		$leftType = $scope->getType($node->getArgs()[0]->value);
+		if (strtolower($node->name->name) === 'assertequals' && $leftType->isInteger()->yes()) {
+			$countCall = AssertCountHelper::describeCountCall($node->getArgs()[1]->value, $scope);
+			if ($countCall !== null) {
+				return [
+					RuleErrorBuilder::message(
+						sprintf('You should use assertCount($expectedCount, $variable) instead of assertEquals($expectedCount, %s).', $countCall),
+					)->identifier('phpunit.assertEquals')
+						->fixNode($node, static fn (CallLike $node) => AssertCountHelper::rewriteToAssertCount($node, $scope))
+						->build(),
+				];
+			}
+		}
+
+		$leftType = TypeCombinator::removeNull($leftType);
 		$rightType = TypeCombinator::removeNull($scope->getType($node->getArgs()[1]->value));
 
 		if ($leftType->isConstantScalarValue()->yes()) {

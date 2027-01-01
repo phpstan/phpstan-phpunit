@@ -18,6 +18,7 @@ parameters:
 		assertEmptyIsDiscouraged: [%phpunit.allRules%, %strictRulesInstalled%, %featureToggles.bleedingEdge%]
 		dataProviderData: [%phpunit.allRules%, %featureToggles.bleedingEdge%]
 		classAttributeRequiresPhpVersion: [%phpunit.allRules%, %featureToggles.bleedingEdge%]
+		shutdownFunction: [%phpunit.allRules%, %featureToggles.bleedingEdge%]
 		emptyDataProvider: [%phpunit.allRules%, %featureToggles.bleedingEdge%]
 	additionalConstructors:
 		- PHPUnit\Framework\TestCase::setUp
@@ -59,6 +60,7 @@ parametersSchema:
 		assertEmptyIsDiscouraged: anyOf(bool(), arrayOf(bool())),
 		dataProviderData: anyOf(bool(), arrayOf(bool())),
 		classAttributeRequiresPhpVersion: anyOf(bool(), arrayOf(bool())),
+		shutdownFunction: anyOf(bool(), arrayOf(bool())),
 		emptyDataProvider: anyOf(bool(), arrayOf(bool())),
 	])
 

@@ -30,6 +30,7 @@ final class RuleTogglesTest extends PHPStanTestCase
 		ClassAttributeRequiresPhpVersionRule::class,
 		DataProviderDataRule::class,
 		EmptyDataProviderRule::class,
+		ShutdownFunctionRule::class,
 	];
 
 	private const RULES_REQUIRING_BLEEDING_EDGE_AND_STRICT_RULES = [

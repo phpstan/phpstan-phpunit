@@ -25,6 +25,7 @@ It also contains this strict framework-specific rules (can be enabled separately
 * Check that you are not using `assertEquals()` with same types (`assertSame()` should be used)
 * Check that you are not using `assertNotEquals()` with same types (`assertNotSame()` should be used)
 * If PHPStan Strict Rules are enabled, PHPUnit's `assertEmpty()` and `assertNotEmpty()` assertions are disallowed as well.
+* Report direct `register_shutdown_function()` calls in tests without PHPUnit process isolation. These callbacks cannot be unregistered and run at the end of the process.
 
 ## How to document mock objects in phpDocs?
 
@@ -142,6 +143,7 @@ Rules added in future releases are covered by `allRules` as well, so with `allRu
 | `attributeRequiresPhpVersion` | `AttributeRequiresPhpVersionRule` | yes |
 | `dataProviderData` | `DataProviderDataRule` | with [Bleeding Edge](https://phpstan.org/blog/what-is-bleeding-edge) |
 | `classAttributeRequiresPhpVersion` | `ClassAttributeRequiresPhpVersionRule` | with Bleeding Edge |
+| `shutdownFunction` | `ShutdownFunctionRule` | with Bleeding Edge |
 | `emptyDataProvider` | `EmptyDataProviderRule` | with Bleeding Edge |
 | `assertEqualsIsDiscouraged` | `AssertEqualsIsDiscouragedRule` | with Bleeding Edge and [phpstan-strict-rules](https://github.com/phpstan/phpstan-strict-rules) |
 | `assertEmptyIsDiscouraged` | `AssertEmptyIsDiscouragedRule` | with Bleeding Edge and phpstan-strict-rules |
